@@ -1,0 +1,39 @@
+import GaussianZ.PhysicalCoding
+import GaussianZ.BlockGaussian
+import GaussianZ.ProductGaussian
+
+#print axioms GaussianZ.RegularChannel.memorylessKernel_apply_measure
+#print axioms GaussianZ.RegularChannel.map_sender_aux_output_prod
+#print axioms GaussianZ.RegularChannel.condIndepFun_of_compProd_laws
+#print axioms GaussianZ.RegularChannel.condIndepFun_of_indepFun_sender_noise
+#print axioms GaussianZ.RegularChannel.indepFun_snd_prodMk_of_indepFun
+#print axioms GaussianZ.RegularChannel.map_compProd_conditional
+
+#print axioms GaussianZ.ConditionalInformation.cmi_eq_zero_iff
+#print axioms GaussianZ.ConditionalInformation.cmi_map_right_le
+#print axioms GaussianZ.ConditionalInformation.cmi_conditional_map_right_le
+#print axioms GaussianZ.ConditionalInformation.cmi_conditional_map_right_eq_of_leftInverse
+#print axioms GaussianZ.ConditionalInformation.cmi_const_left
+
+#print axioms GaussianZ.PhysicalCoding.physical_markov₁
+#print axioms GaussianZ.PhysicalCoding.physical_markov₂
+#print axioms GaussianZ.PhysicalCoding.physical_markov₂_subtracted
+#print axioms GaussianZ.PhysicalCoding.genie_input_noise_condIndep
+#print axioms GaussianZ.PhysicalCoding.genie_markov₂_conditioned
+#print axioms GaussianZ.PhysicalCoding.genie_noise_condDistrib
+#print axioms GaussianZ.PhysicalCoding.cmi_genie_subtracted
+#print axioms GaussianZ.PhysicalCoding.genie_message_cmi_eq_zero
+#print axioms GaussianZ.PhysicalCoding.physical_information₁_ne_top
+#print axioms GaussianZ.PhysicalCoding.physical_information₂_subtracted_ne_top
+#print axioms GaussianZ.PhysicalCoding.physical_information₂_subtracted_inv_smul_ne_top
+#print axioms GaussianZ.PhysicalCoding.information₂_inv_smul_ne_top_of_code_field
+
+#print axioms GaussianZ.InformationFiniteness.absolutelyContinuous_of_rnDeriv_pos
+#print axioms GaussianZ.InformationFiniteness.klDiv_mi_ne_top_of_reference_ne_top
+#print axioms GaussianZ.GaussianReference.klDiv_gaussianReal_mean_shift
+#print axioms GaussianZ.GaussianReference.scalarAWGN_mi_ne_top
+#print axioms GaussianZ.ProductGaussian.klDiv_pi_gaussianReal_mean_shift
+#print axioms GaussianZ.ProductGaussian.piAWGN_mi_ne_top
+#print axioms GaussianZ.BlockGaussian.blockAWGN_mi_eq_pi
+#print axioms GaussianZ.BlockGaussian.blockAWGN_mi_ne_top
+#print axioms GaussianZ.BlockGaussian.zeroBlockAWGN_mi_ne_top

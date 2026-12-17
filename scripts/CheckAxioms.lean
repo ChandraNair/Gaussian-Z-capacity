@@ -1,0 +1,18 @@
+import GaussianZ.EnlargedOperationalComplete
+import GaussianZ.RawPhysicalBlockComplete
+import GaussianZ.GeneralReferenceOptimality
+import GaussianZ.EnlargedPropagation
+import GaussianZ.RotationArithmetic
+import GaussianZ.Hypercontractivity.ITALogSobolev
+import GaussianZ.Hypercontractivity.ITARotationTransport
+
+-- Headline formalization checks for the Heat Flow manuscript.
+#print axioms GaussianZ.EnlargedIntegration.operational_full_region_of_allPhysicalContactsEnlarged
+#print axioms GaussianZ.RawV11Bridge.rawPricedContactDual_of_allPhysicalContactsEnlarged
+#print axioms GaussianZ.V11.GeneralReference.gaussianOptimality
+#print axioms GaussianZ.ScopeAudit.feasible_of_sato_feasible
+#print axioms GaussianZ.ScopeAudit.fifty_three_lt_of_contact_feasible
+#print axioms contact_rotation_coefficients_le_one
+#print axioms GaussianZ.ITARotationTransport.contact_margin_gates
+#print axioms GaussianZ.ITARotationTransport.contact_margin_strict_gates
+#print axioms GaussianZ.ITALogSobolev.heatProfile_le_two_branch

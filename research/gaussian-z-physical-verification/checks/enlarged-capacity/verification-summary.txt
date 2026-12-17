@@ -1,0 +1,11 @@
+PASS: all 332 public and isolated source hashes match the enlarged manifest
+PASS: 332 successful isolated dependency-ordered build records
+PASS: no failure markers or Lean error diagnostics in the isolated source log
+PASS: isolated smoke audit: 850 reports with only permitted foundational axioms
+PASS: direct smoke audit: 850 reports with only permitted foundational axioms
+PASS: frozen gaussian_z_power_envelope.tex SHA-256 is unchanged
+Isolated source root: /workspace/nucleus/work/projects/p-b8ec74e1fb814e50b69b07ef04f9bca6/repo/.scratch/enlarged-isolated-332-final
+Source manifest: /workspace/nucleus/work/projects/p-b8ec74e1fb814e50b69b07ef04f9bca6/repo/research/gaussian-z-physical-verification/checks/enlarged-capacity/source-manifest.json
+The superseded 328 build attempt is not counted as verification evidence.
+This is Lean artifact evidence, not a Siege ledger certification or
+a line-by-line certification of the frozen analytic manuscript.

@@ -1,0 +1,5 @@
+PASS: 850 axiom reports parsed in research/gaussian-z-physical-verification/checks/enlarged-capacity/public-smoke-850-isolated.log
+Foundation-only subset reports: 850
+Explicit axiom-free reports: 0
+Only propext, Classical.choice and Quot.sound are permitted.
+No compiler errors or sorryAx dependencies were found.

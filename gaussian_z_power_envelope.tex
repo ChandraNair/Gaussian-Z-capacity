@@ -1,0 +1,1682 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{letterpaper,margin=1in}
+\setlength{\parskip}{3pt plus 1pt}
+\setlist{nosep}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\UCE}{\operatorname{UCE}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\proofend}{\hfill$\square$}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\title{The Gaussian Z-interference channel on the Sato--Costa interval:\\
+a power-envelope proof of the capacity region}
+\author{Chandra Nair\\
+\small Department of Information Engineering\\
+\small The Chinese University of Hong Kong}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the capacity region of the scalar Gaussian Z-interference channel
+in a traditional weak-interference and large-second-power regime.  Let
+$0<a<1$, with independent unit-variance receiver noises.  Under
+\[
+P_2\ge 7+56a^2+63a^2P_1,
+\]
+the capacity region is the closed convex Gaussian-superposition region with
+power control, including the two standard corner points.  The proof uses
+Costa's equivalent degraded channel and regards the weighted
+mutual-information value as a function of total input powers.  Its upper
+concave envelope supplies the supporting power prices.  At every point of the
+closed Sato--Costa support interval, an exact Gaussian cross-entropy
+calculation reduces the arbitrary-blocklength assertion to one vector residual
+inequality.  The residual is proved using a vector rate--distortion
+reproduction, its forward Gibbs optimality conditions, two information
+comparisons, and a strengthened Ornstein--Uhlenbeck contraction for
+subgaussian laws.  The supporting lines, together with the corner capacities,
+yield the entire capacity region.  Complete regularity and endpoint arguments
+are included.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Gaussian interference channel, capacity region,
+upper concave envelope, power control, degraded channel, rate--distortion
+auxiliary, Ornstein--Uhlenbeck semigroup.
+
+\section{Introduction}\label{sec:intro}
+
+A standard way to organize a weighted network-information converse is to
+regard the unpriced objective as a function of input powers, take its upper
+concave envelope, and price the powers through a supporting affine function.
+This is the power-space counterpart of the upper-concave-envelope methods
+used for extremal information functionals; see, for example,
+Anantharam--Jog--Nair \cite{AJN22} and the auxiliary-variable method of
+Geng--Nair \cite{GN14}.  Convex duality alone, however, does not prove the
+required blocklength-uniform support.  Product trials give superadditivity
+of the priced dual, whereas single-letterization requires the reverse
+comparison.
+
+This paper makes that distinction explicit for the scalar Gaussian
+Z-interference channel.  The main result is stated throughout in the
+traditional parameters $(a,P_1,P_2)$.  Costa's equivalent degraded channel
+\cite{Costa85} is used only for the analytic proof.  The argument has two
+parts.  The first is standard: define the total-power value function, derive
+the supporting prices, and write an exact Gaussian cross-entropy deficit.
+The second is a single vector residual lemma, proved using a
+rate--distortion (RD) reproduction and an Ornstein--Uhlenbeck (OU) rotation
+estimate.  No coordinate independence, fixed-auxiliary subadditivity, or
+application of the scalar residual inequality along output histories is
+assumed.
+
+For every support weight in the closed Sato--Costa interval, the unrestricted
+priced dual is obtained at every blocklength, and the total-power upper
+concave envelope has global affine contact at the corresponding physical
+Gaussian point.  Together with the two corner capacities, these supporting
+lines determine the entire capacity region.  No tensorization assertion at
+arbitrary prices is needed.
+
+\subsection*{Organization}
+Section~\ref{sec:main} states the capacity theorem in traditional parameters,
+introduces the equivalent degraded channel, and explains how the weighted
+supports and corners determine the full region.
+Section~\ref{sec:envelope} develops the power-envelope formulation.
+Section~\ref{sec:deficit} derives the exact block deficit and isolates the
+residual lemma.  Sections~\ref{sec:rd}--\ref{sec:reassembly} retain the
+conceptual ingredients in the main text: the RD/Gibbs structure, the two
+information comparisons, the OU comparison, and reassembly.  After the
+references, Appendix~\ref{app:rd} handles RD attainment, entropy/KL
+finiteness, and logarithmic integrability, while Appendix~\ref{app:rotation}
+proves the strengthened OU contraction with all regularization and endpoint
+limits.
+
+\section{Traditional model and the capacity region}\label{sec:main}
+
+\subsection{Main result}
+
+Let $0<a<1$ and $P_1,P_2>0$.  The traditional Gaussian Z-interference channel
+is
+\begin{equation}\label{eq:traditionalchannel}
+Y_1=X_1+Z_1,\qquad Y_2=aX_1+X_2+Z_2,
+\end{equation}
+where $Z_1,Z_2$ are independent standard Gaussians, independent of the
+inputs.  All logarithms are natural, and rates are measured in nats.  The
+users have independent messages and average power constraints $P_1,P_2$.
+Both receivers use only their own output.
+
+For $0\le P_V\le P_1$, consider independent centered Gaussians
+$U,X_{1P},X_2$ of variances $P_1-P_V,P_V,P_2$, and put $X_1=U+X_{1P}$.
+Here $P_V$ is the private first-input power.  This is the Gaussian
+superposition strategy whose cloud is decoded jointly with the second
+user's codeword at receiver~2.  Its support rates are
+\begin{equation}\label{eq:supportrates}
+\boxed{
+R_1(P_V)=\frac12\log\frac{(1+P_V)(1+P_2+a^2P_1)}{1+P_2+a^2P_V},
+\qquad
+R_2(P_V)=\frac12\log\frac{1+P_2+a^2P_V}{1+a^2P_V}.}
+\end{equation}
+For the decoding bookkeeping, the cloud can be decoded at receiver~2 at
+rate
+\[
+\frac12\log\frac{1+P_2+a^2P_1}{1+P_2+a^2P_V},
+\]
+and at receiver~1 at rate $\tfrac12\log((P_1+1)/(1+P_V))$.  The latter is
+no smaller, since
+\[
+(P_1+1)(1+P_2+a^2P_V)-(1+P_V)(1+P_2+a^2P_1)
+=(P_1-P_V)(P_2+1-a^2)\ge0.
+\]
+After subtracting the decoded cloud, receiver~1 decodes its private layer at
+rate $\tfrac12\log(1+P_V)$, while receiver~2 decodes the second user's
+layer at rate $\tfrac12\log(1+P_2/(1+a^2P_V))$, which is $R_2(P_V)$.
+In particular, $R_1(P_V)$ is at most
+$I(U;Y_1)+I(X_1;Y_1\mid U)=I(X_1;Y_1)$, so receiver~1's joint-decoding
+constraint is also satisfied.  This proves the displayed support point.
+
+At $P_V=P_1$ and $P_V=0$ these are Sato's and Costa's points
+\cite{Sato78,Costa85}:
+\[
+(C_1,R_2^*)=\left(\frac12\log(1+P_1),
+\frac12\log\left(1+\frac{P_2}{1+a^2P_1}\right)\right)
+=(R_1(P_1),R_2(P_1)),
+\]
+\[
+(R_1^*,C_2)=\left(\frac12\log\left(1+\frac{a^2P_1}{1+P_2}\right),
+\frac12\log(1+P_2)\right)=(R_1(0),R_2(0)).
+\]
+Let $\Gamma=\{(R_1(P_V),R_2(P_V)):0\le P_V\le P_1\}$.  Define the Gaussian
+superposition region with power control by taking closed convex combinations
+and then allowing independent reduction of either rate:
+\begin{equation}\label{eq:RGS}
+\mathcal R_{\rm GS}:=
+\left[\overline{\operatorname{conv}}
+\bigl(\{(0,0)\}\cup\Gamma\bigr)-\R_+^2\right]\cap\R_+^2,
+\end{equation}
+where subtraction is Minkowski subtraction.  Thus
+$\mathcal R_{\rm GS}$ is closed, convex, and downward closed.
+
+The supporting weight associated with $P_V$ is
+\begin{equation}\label{eq:betak}
+\boxed{\beta(P_V)=
+\frac{(1+a^2P_V)(P_2+1-a^2)}{a^2(1+P_V)P_2}.}
+\end{equation}
+It is strictly decreasing in $P_V$, and direct differentiation of
+\eqref{eq:supportrates} gives the contact relation
+\begin{equation}\label{eq:derivativecontact}
+R_1'(P_V)+\beta(P_V)R_2'(P_V)=0.
+\end{equation}
+Thus $\beta(P_V)$ parameterizes the closed Sato--Costa support-weight
+interval $[\beta(P_1),\beta(0)]$, including both endpoints.
+
+\begin{theorem}[Capacity region]\label{thm:capacity}
+If
+\begin{equation}\label{eq:threshold}
+\boxed{P_2\ge 7+56a^2+63a^2P_1,}
+\end{equation}
+then
+\begin{equation}\label{eq:capacity}
+\boxed{\mathcal C(a,P_1,P_2)=\mathcal R_{\rm GS}.}
+\end{equation}
+\end{theorem}
+
+The theorem is proved below by first establishing a block dual in Costa's
+equivalent degraded model.  The passage from weighted supports to the full
+region is explicit in Corollary~\ref{cor:fullregion}.
+
+\subsection{Costa's equivalent degraded channel}\label{subsec:degraded}
+
+For the analytic proof, set
+\begin{equation}\label{eq:degradedparams}
+X_2'=X_2/a,\qquad
+N_2=\frac1{a^2}-1,\qquad P_2'=\frac{P_2}{a^2}.
+\end{equation}
+Thus $X_2'$ has power constraint $P_2'$.  In blocklength $d$, define the
+output marginals
+\begin{equation}\label{eq:channel}
+Y_1^d=X_1^d+G_1^d,\qquad \hat{Y}_1^d=X_1^d+G_{a^{-2}}^d,\qquad
+(Y_2')^d=\hat{Y}_1^d+(X_2')^d,
+\end{equation}
+where $G_c^d\sim\gamma_{cI_d}$ independently of the inputs.
+Marginalizing, $(Y_2')^d$ has the law of $Y_2^d/a$.  Since only the
+channel marginals matter for this Z-interference model, this is Costa's
+equivalent degraded representation \cite{Costa85}.  When desired, couple
+$G_{a^{-2}}^d=G_1^d+G_{N_2}^d$ through independent Gaussian increments, so
+that $\hat{Y}_1^d=Y_1^d+G_{N_2}^d$ and
+$Y_1^d\to \hat{Y}_1^d\to (Y_2')^d$ is physically degraded.
+Admissible trials satisfy
+\begin{equation}\label{eq:admissible}
+(U,X_1^d)\indep (X_2')^d,\qquad
+\E\|X_1^d\|^2<\infty,\qquad\E\|(X_2')^d\|^2<\infty.
+\end{equation}
+No independence is assumed within either input block.
+
+Fix $\beta\ge1$ and normalized-power prices $\lambda_1,\lambda_2>0$.  The
+unpriced weighted information is
+\begin{equation}\label{eq:Hdef}
+\begin{aligned}
+H_d:={}&h((Y_2')^d)+(\beta-1)h((Y_2')^d\mid U)+h(Y_1^d\mid U)
+-\beta h(\hat{Y}_1^d\mid U)-h(\gamma_{I_d})\\
+={}&I(X_1^d;Y_1^d\mid U)+I(U;(Y_2')^d)
++\beta I((X_2')^d;(Y_2')^d\mid U),
+\end{aligned}
+\end{equation}
+and the priced objective is
+\begin{equation}\label{eq:Fdef}
+\Phi_d:=H_d-\lambda_1\E\|X_1^d\|^2-\lambda_2\E\|(X_2')^d\|^2.
+\end{equation}
+The second line of \eqref{eq:Hdef} follows from whole-block independence and
+$h((Y_2')^d\mid U,(X_2')^d)=h(\hat{Y}_1^d\mid U)$.  Scaling the second output
+does not change these mutual informations.  All displayed quantities are
+finite by Lemma~\ref{lem:finiteness}.
+
+Given $0\le P_V\le P_1$, the three conditional output variances at the
+physical Gaussian trial are respectively
+\begin{equation}\label{eq:abcd}
+\boxed{1+P_V,\qquad P_V+a^{-2},\qquad P_V+a^{-2}+P_2'.}
+\end{equation}
+The unconditional variance of $Y_2'$ at that trial is
+$P_1+a^{-2}+P_2'$.  The contact weight in \eqref{eq:betak} is equivalently
+\begin{equation}\label{eq:prices}
+\begin{aligned}
+\beta&=\frac{P_V+a^{-2}}{1+P_V}\left(1+\frac{N_2}{P_2'}\right),\\
+2\lambda_1&=\frac1{P_1+a^{-2}+P_2'},\\
+2\lambda_2&=\frac1{P_1+a^{-2}+P_2'}
++\frac{\beta-1}{P_V+a^{-2}+P_2'}.
+\end{aligned}
+\end{equation}
+Here $\lambda_2$ prices the equivalent-channel power
+$\E\|X_2'\|^2$, not the traditional power $\E\|X_2\|^2$.  With the full
+variance expressions written out, the following identities are immediate:
+\begin{equation}\label{eq:contactidentities}
+\beta-1=\frac{N_2(P_V+a^{-2}+P_2')}{(1+P_V)P_2'},\qquad
+\frac{\beta}{P_V+a^{-2}}=\frac1{1+P_V}
++\frac{\beta-1}{P_V+a^{-2}+P_2'}.
+\end{equation}
+Also, $P_2'\ge63(P_1+1)+7N_2$ is exactly \eqref{eq:threshold}.
+
+At the physical Gaussian trial, the conditional variances of
+$Y_1,\hat{Y}_1,Y_2'$ are the three quantities in \eqref{eq:abcd}, and the
+unconditional variance of $Y_2'$ is $P_1+a^{-2}+P_2'$.  Its
+weighted support value per letter is
+\begin{equation}\label{eq:WG}
+\begin{aligned}
+W_G(P_V)
+&=R_1(P_V)+\beta(P_V)R_2(P_V)\\
+&=\frac12\Big[\log(P_1+a^{-2}+P_2')
++(\beta-1)\log(P_V+a^{-2}+P_2')\\
+&\qquad+\log(1+P_V)-\beta\log(P_V+a^{-2})\Big].
+\end{aligned}
+\end{equation}
+Write $\Phi_G(P_V)=W_G(P_V)-\lambda_1P_1-\lambda_2P_2'$ for its priced scalar
+value.
+
+\begin{theorem}[Block dual at every Sato--Costa contact]\label{thm:main}
+Under \eqref{eq:threshold}, let $\beta=\beta(P_V)$ and let the normalized
+prices be given by \eqref{eq:prices}.  For every $n\ge1$ and every admissible
+$n$-letter trial in the equivalent degraded model,
+\begin{equation}\label{eq:mainbound}
+\boxed{\Phi_n\le n\Phi_G(P_V).}
+\end{equation}
+The independent product of the physical Gaussian trial attains equality.
+Consequently,
+\begin{equation}\label{eq:dualtensor}
+\boxed{\sup_{\mathrm{admissible\ trials}}\Phi_n
+=n\Phi_G(P_V)=n\sup_{\mathrm{admissible\ scalar\ trials}}\Phi_1.}
+\end{equation}
+\end{theorem}
+
+The proof is completed in Section~\ref{sec:reassembly}.  First we record the
+weighted-code and full-capacity consequences.
+
+\begin{corollary}[Weighted-sum support for block codes]\label{cor:code}
+Under \eqref{eq:threshold}, every achievable rate pair satisfies, for every
+$0\le P_V\le P_1$,
+\begin{equation}\label{eq:weightedsupport}
+\boxed{R_1+\beta(P_V)R_2\le R_1(P_V)+\beta(P_V)R_2(P_V).}
+\end{equation}
+The physical Gaussian strategy with private power $P_V$ attains equality.
+\end{corollary}
+
+\begin{proof}
+Use Costa's equivalent degraded model.  Whole-block independence follows
+from independent messages and independent encoder randomness.  Fano's
+inequality and data processing \cite{CT06} give, after including both decoding errors in
+$\varepsilon_n\to0$,
+\[
+n(R_1+\beta R_2-\varepsilon_n)
+\le I(X_1^n;Y_1^n)+\beta I(X_2^n;Y_2^n)
+=I(X_1^n;Y_1^n)+\beta I((X_2')^n;(Y_2')^n).
+\]
+Take $U$ constant in \eqref{eq:Hdef}, making the right side $H_n$.
+Theorem~\ref{thm:main} and the expected power constraints give
+\[
+H_n\le n\Phi_G(P_V)+n(\lambda_1P_1+\lambda_2P_2')=nW_G(P_V).
+\]
+Equality follows by independent repetition of the physical Gaussian trial.
+\end{proof}
+
+\begin{corollary}[Weighted supports and corners give the full region]\label{cor:fullregion}
+Theorem~\ref{thm:main} implies Theorem~\ref{thm:capacity}.
+\end{corollary}
+
+\begin{proof}
+The Gaussian region \eqref{eq:RGS} is achievable by superposition coding and
+time sharing.  For the converse, Corollary~\ref{cor:code} supplies every
+supporting line with weight $\beta\in[\beta(P_1),\beta(0)]$.  The two
+point-to-point bounds are $R_1\le C_1$ and $R_2\le C_2$.
+
+It remains to extend the support bounds beyond the two endpoint weights.
+For $0\le\lambda\le\beta(P_1)$, the Sato endpoint line gives
+\[
+R_1+\beta(P_1)R_2\le C_1+\beta(P_1)R_2^*.
+\]
+If $R_2\ge R_2^*$, replacing $\beta(P_1)$ by the smaller $\lambda$ yields
+$R_1+\lambda R_2\le C_1+\lambda R_2^*$; if $R_2<R_2^*$, the same conclusion
+follows from $R_1\le C_1$.  Similarly, for
+$\lambda\ge\beta(0)$, the Costa endpoint line and $R_2\le C_2$ give
+\[
+R_1+\lambda R_2\le R_1^*+\lambda C_2,
+\]
+by considering $R_1\ge R_1^*$ and $R_1<R_1^*$ separately.  These are
+precisely the endpoint support values of $\mathcal R_{\rm GS}$.
+
+Thus the capacity region and $\mathcal R_{\rm GS}$ have the same support
+function in every nonnegative direction.  Both are closed, convex, and
+downward closed, and \eqref{eq:derivativecontact} identifies the stated
+contact points of the Gaussian curve.  Hence the two regions coincide.
+\end{proof}
+
+\section{The total-power upper concave envelope}\label{sec:envelope}
+
+For $q=(q_1,q_2)\in\R_+^2$, define
+\begin{equation}\label{eq:Vdef}
+\cV_d(q):=\sup\left\{H_d(t):t\ \text{admissible},\
+\E\|X_1^d\|^2\le q_1,\ \E\|(X_2')^d\|^2\le q_2\right\}.
+\end{equation}
+Thus $q_i$ is a total block power, and $q_2$ is measured in the equivalent
+channel's normalization.  A zero-input trial gives $H_d=0$, and Gaussian
+maximum entropy gives a finite logarithmic upper bound, so
+$0\le\cV_d(q)<\infty$.
+
+Let $\widehat\cV_d=\UCE\cV_d$ be the least concave majorant of $\cV_d$ on
+$\R_+^2$.  Equivalently,
+\[
+\widehat\cV_d(q)=\sup\left\{\sum_j\omega_j\cV_d(q^{(j)}):
+\omega_j\ge0,\ \sum_j\omega_j=1,\
+\sum_j\omega_jq^{(j)}=q\right\}.
+\]
+For positive prices, define the Legendre/support dual
+\begin{equation}\label{eq:legendre}
+\cL_d(\lambda):=\sup_{q\ge0}\{\cV_d(q)-\lambda\cdot q\}
+=\sup_{\mathrm{admissible\ trials}}\Phi_d
+=\sup_{q\ge0}\{\widehat\cV_d(q)-\lambda\cdot q\}.
+\end{equation}
+The last equality follows by pricing each member of a finite convex-power
+decomposition.  Independent product trials show
+\[
+\cV_{m+n}(q+r)\ge\cV_m(q)+\cV_n(r),\qquad
+\cL_{m+n}(\lambda)\ge\cL_m(\lambda)+\cL_n(\lambda).
+\]
+Consequently, products and convex duality do not by themselves prove
+single-letterization.
+
+\begin{proposition}[Global affine UCE contact]\label{prop:envelope}
+Under the assumptions of Theorem~\ref{thm:main}, with $P=(P_1,P_2')$ and
+$\lambda_*=(\lambda_1,\lambda_2)$,
+\begin{equation}\label{eq:affinesupport}
+\boxed{\cV_n(q)\le nW_G(P_V)+\lambda_*\cdot(q-nP)
+\qquad(q\in\R_+^2),}
+\end{equation}
+and
+\begin{equation}\label{eq:UCEcontact}
+\boxed{\widehat\cV_n(nP)=\cV_n(nP)=nW_G(P_V),\qquad
+\cL_n(\lambda_*)=n\Phi_G(P_V).}
+\end{equation}
+No closedness, biconjugation, compactness, or attainment assumption is
+needed.
+\end{proposition}
+
+\begin{proof}
+If the normalized trial powers are at most $q$, write
+$\tau_n(t)=(\E\|X_1^n\|^2,\E\|(X_2')^n\|^2)$.  Positivity of the prices and
+\eqref{eq:mainbound} give
+\[
+H_n(t)=\Phi_n(t)+\lambda_*\cdot\tau_n(t)
+\le n\Phi_G(P_V)+\lambda_*\cdot q
+=nW_G(P_V)+\lambda_*\cdot(q-nP).
+\]
+Taking the supremum proves \eqref{eq:affinesupport}.  Its right side is an
+affine, hence concave, majorant.  The physical Gaussian trial gives equality
+at $q=nP$, so the upper concave envelope cannot be strictly larger there.
+The dual statement is \eqref{eq:dualtensor}.
+\end{proof}
+
+For completeness, the prices have the usual Gaussian stationarity
+interpretation.  For formal normalized Gaussian powers $p_1,p_2\ge0$ and
+$0\le P_V'\le p_1$, the smooth Gaussian priced expression, up to constants
+independent of its parameters, is
+\[
+\begin{aligned}
+F_{\rm Gauss}={}&\frac12\log(p_1+a^{-2}+p_2)
++\frac{\beta-1}{2}\log(a^{-2}+p_2+P_V')\\
+&+\frac12\log(1+P_V')-\frac\beta2\log(a^{-2}+P_V')
+-\lambda_1p_1-\lambda_2p_2.
+\end{aligned}
+\]
+At $(p_1,p_2,P_V')=(P_1,P_2',P_V)$, its three formal derivatives vanish:
+\[
+\begin{gathered}
+\frac1{2(P_1+a^{-2}+P_2')}-\lambda_1=0,\qquad
+\frac1{2(P_1+a^{-2}+P_2')}
+ +\frac{\beta-1}{2(P_V+a^{-2}+P_2')}-\lambda_2=0,\\[2pt]
+\frac{\beta-1}{2(P_V+a^{-2}+P_2')}+\frac1{2(1+P_V)}
+ -\frac\beta{2(P_V+a^{-2})}=0.
+\end{gathered}
+\]
+These equations identify the contact data, including at endpoints where a
+formal derivative need not correspond to a feasible two-sided perturbation.
+Stationarity is not used to infer global support; the latter follows from
+Theorem~\ref{thm:main}.
+
+\section{Exact block deficit and the residual lemma}\label{sec:deficit}
+
+Write $\gamma_{vI_d}=\gamma_{0,vI_d}$.  The following standard observation
+justifies all entropy and relative-entropy manipulations.
+
+\begin{lemma}[Finiteness after Gaussian smoothing; proof in Appendix~\ref{app:rd}]\label{lem:finiteness}
+Let $(U,R)$ be jointly distributed, with $U$ standard Borel and
+$R\in\R^d$ of finite second moment.  Let $G_\tau\sim\gamma_{\tau^2I_d}$
+be independent and set $Y=R+G_\tau$, $\tau>0$.  Then $h(Y)$ is finite,
+$h(Y\mid U)$ is finite, and for every $m\in\R^d$ and $v>0$,
+\[
+\KL(P_Y\|\gamma_{m,vI_d})<\infty,\qquad
+\E_U\KL(P_{Y\mid U}\|\gamma_{m_U,vI_d})<\infty,
+\]
+where $m_U=\E[Y\mid U]$.  If $Q^*$ is constructed from $Y$ with
+$I(Q^*;Y)<\infty$ and $\E\|Q^*\|^2<\infty$, then the averaged conditional
+divergences against $\gamma_{Q^*,vI_d}$ are also finite.
+\end{lemma}
+
+To prove Theorem~\ref{thm:main}, first globally center both inputs.  This
+preserves independence and all entropies and only lowers the power charges.
+It therefore suffices to establish the bound for centered trials and, for
+general trials, to retain the resulting inequality rather than demanding
+identity before centering.
+
+For a centered trial, put $m_u=\E[X_1^n\mid U=u]$.  In each state define
+\begin{equation}\label{eq:threeds}
+\begin{aligned}
+D_1(u)&=\KL(P_{Y_1^n\mid u}\|\gamma_{m_u,(1+P_V)I_n}),\\
+D_{\hat{Y}_1}(u)&=\KL(P_{\hat{Y}_1^n\mid u}\|\gamma_{m_u,(P_V+a^{-2})I_n}),\\
+D_2(u)&=\KL(P_{(Y_2')^n\mid u}\|\gamma_{m_u,(P_V+a^{-2}+P_2')I_n}),
+\end{aligned}
+\end{equation}
+and let $D_0=\KL(P_{(Y_2')^n}\|\gamma_{(P_1+a^{-2}+P_2')I_n})$.  Set
+\begin{equation}\label{eq:gammadef}
+\Gamma(u):=D_1(u)+(\beta-1)D_2(u)-\beta D_{\hat{Y}_1}(u).
+\end{equation}
+
+\begin{proposition}[Exact priced deficit]\label{prop:deficit}
+For every centered admissible $n$-letter trial,
+\begin{equation}\label{eq:deficit}
+\boxed{\Phi_n-n\Phi_G(P_V)=-D_0-\E_U\Gamma(U).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For an output $Y$ with mean $m$ and scalar reference covariance $vI_n$,
+\[
+h(Y)-h(\gamma_{m,vI_n})
+=\frac{\E\|Y-m\|^2-nv}{2v}-\KL(P_Y\|\gamma_{m,vI_n}).
+\]
+Apply this to the three conditional outputs and to the unconditional
+$(Y_2')^n$, and expand $\Phi_n$ using the entropy form in \eqref{eq:Hdef}.
+Because every reference precision matrix is a scalar multiple of $I_n$,
+cross-coordinate covariances contribute only through the traces.
+
+Write $p_1=\E\|X_1^n\|^2$, $p_2=\E\|(X_2')^n\|^2$ and
+$r=\E\|X_1^n-m_U\|^2$.  After cancellation of the Gaussian entropy
+constants and the divergences on the right, the only remaining nonconstant
+terms are
+\[
+\begin{aligned}
+&(p_1-nP_1)\left(\frac1{2(P_1+a^{-2}+P_2')}-\lambda_1\right)
+ +(p_2-nP_2')\left(\frac1{2(P_1+a^{-2}+P_2')}+\frac{\beta-1}{2(P_V+a^{-2}+P_2')}-\lambda_2\right)\\
+&\qquad +(r-nP_V)\left(\frac1{2(1+P_V)}+\frac{\beta-1}{2(P_V+a^{-2}+P_2')}-\frac\beta{2(P_V+a^{-2})}\right).
+\end{aligned}
+\]
+All three coefficients vanish by \eqref{eq:prices} and
+\eqref{eq:contactidentities}.
+\end{proof}
+
+Since $D_0\ge0$, Theorem~\ref{thm:main} follows from the next statement.
+Its proof is the sole non-envelope component of the argument.
+
+\begin{lemma}[Vector residual lemma]\label{lem:residual}
+Under the contact relations \eqref{eq:prices}--\eqref{eq:contactidentities}
+and the threshold \eqref{eq:threshold}, for every $d\ge1$ and every centered
+finite-second-moment state of \eqref{eq:channel},
+\[
+\boxed{\Gamma=D_1+(\beta-1)D_2-\beta D_{\hat{Y}_1}\ge0.}
+\]
+No independence between coordinates of $X_1^d$ or $(X_2')^d$ is required.
+\end{lemma}
+
+This is a vector contact inequality at the special prices.  It makes no
+coordinate-wise or output-history claim, and the analytic reproduction below
+is not identified with a coding auxiliary.  In particular, no receiver
+``smartness'' assumption is used.
+
+The next three sections construct the tools used to prove the lemma.  A
+separate RD reproduction is chosen in each original $U$-state, and is needed
+only for almost every $u$, for which the conditional second moment is finite.
+The final inequality involves only the original state, so no measurable
+selection of reproductions across $U$ is needed.  Residual components are
+signed statewise; only the original measurable $\Gamma(U)$ is integrated.
+
+\section{The vector rate--distortion (RD) auxiliary variable}\label{sec:rd}
+
+Fix one centered state of dimension $d$, and write $Y_{1c}^d=Y_1^d-m_u$.  Thus
+$\hat{Y}_1^d-m_u=Y_{1c}^d+G_{N_2}^d$ and $(Y_2')^d-m_u=Y_{1c}^d+G_{N_2}^d+(X_2')^d$.  Fix $\ell>0$; its value remains free through the two information comparisons
+and is specialized only when the rotation estimate requires it.  The minimizing
+reproduction generally depends on $\ell$.  Now choose $Q^*\in\R^d$ minimizing (the rate-distortion (RD) objective)
+\begin{equation}\label{eq:rdobjective}
+I(Y_{1c}^d;Q^*)+\frac{\E\|Y_{1c}^d-Q^*\|^2}{2\ell}
+\end{equation}
+over joint distributions with prescribed first marginal $P_{Y_{1c}^d}$.
+Generate $Q^*$ from $Y_{1c}^d$ using fresh randomness independent of
+$(G_{N_2}^d,(X_2')^d)$, and write $\nu=P_{Q^*}$.
+
+\begin{lemma}\label{lem:rd}
+Let $Q^*$ be a minimizer (attainment is established in Appendix~\ref{app:rd}) of \eqref{eq:rdobjective} and put $\nu=P_{Q^*}$ and
+\[
+P_{\nu,\rm cloud}(y):=\int\phi_{\ell I_d}(y-q)\,\nu(dq),
+\]
+where $\phi_{\ell I_d}$ is the density of $\gamma_{\ell I_d} \sim \mathcal{N}(0,\ell I_d)$.  A minimizer
+exists, has $I(Y_{1c}^d;Q^*)<\infty$ and $\E\|Q^*\|^2<\infty$, and must
+satisfy
+\begin{equation}\label{eq:forwardgibbs}
+P_{Q^*\mid Y_{1c}^d=y}(dq)
+=\frac{\phi_{\ell I_d}(y-q)\,\nu(dq)}{P_{\nu,\rm cloud}(y)},
+\end{equation}
+\begin{equation}\label{eq:allactions}
+\E\!\left[\frac{\phi_{\ell I_d}(Y_{1c}^d-j)}
+{P_{\nu,\rm cloud}(Y_{1c}^d)}\right]\le1\qquad(j\in\R^d),
+\end{equation}
+and, for $\nu$-almost every $q$ and all $t\in\R^d$,
+\begin{equation}\label{eq:conditionalmgf}
+\E[Y_{1c}^d\mid Q^*=q]=q,\qquad
+\E[e^{\langle t,Y_{1c}^d-q\rangle}\mid Q^*=q]
+\le e^{\ell\|t\|^2/2}.
+\end{equation}
+In particular, all three centered outputs have conditional mean $Q^*$, and
+$(Y_{1c}^d-Q^*)/\sqrt{1+P_V}$ is directionally
+$(\ell/(1+P_V))$-subgaussian.
+\end{lemma}
+
+\begin{proof}[Proof of the variational and backward structure, supposing
+RD attainment]
+
+With $Y=Y_{1c}^d$, fix the input marginal $P_Y$ and write every admissible
+joint law as $P_YK$, where $K(dq\mid y)=P_{Q\mid Y=y}(dq)$.  The RD objective in
+channel form is
+\[
+\mathcal F_\ell(K)
+=I(Y;Q)+\frac1{2\ell}\int\|y-q\|^2\,P_Y(dy)K(dq\mid y).
+\]
+Write $\nu_K(dq):=\int P_Y(dy)K(y,dq)$ for the induced output
+marginal.  Its minimizing backward kernel can be derived directly by a
+first-order variation.
+
+\begin{remark}
+For support-fixed dominated families of normalized backward kernels, the logarithms are Radon–Nikodym log-ratios. The one-sided atom comparison below covers the singular and boundary cases, so no Lebesgue density is assumed for $\nu$. At a finite-cost minimizer, the joint law and the output-referenced product law are mutually absolutely continuous. If they were not, mixing in a small amount of the product law would lower the relative entropy with an infinite right derivative. The distortion would change only at a finite rate, so the mixture would reduce the objective and contradict minimality.
+\end{remark}
+
+Use the multiplicative,
+support-fixed perturbations
+\[
+K_\varepsilon(q\mid y)=K(q\mid y)\bigl(1+\varepsilon L(q,y)\bigr),
+\qquad \int K(q\mid y)L(q,y)\,dq=0,
+\]
+for every $y$.  The condition makes each kernel normalized, and bounded $L$
+keeps it positive for small $|\varepsilon|$.  Support-birth directions are
+treated separately below.  Put $\bar L(q)=\int L(q,y)\,P_Y(dy)$.  Then the
+induced output marginal satisfies
+\[
+\nu_\varepsilon(q)=\bigl(1+\varepsilon\bar L(q)\bigr)\nu(q),
+\qquad \int\nu(q)\bar L(q)\,dq=0.
+\]
+Consequently, direct differentiation in $\varepsilon$ gives
+\[
+\delta\mathcal F_\ell
+=\int P_Y(dy)\int K(q\mid y)L(q,y)
+\left[\log\frac{K(q\mid y)}{\nu(q)}
++\frac{\|y-q\|^2}{2\ell}\right]dq
+-\int\nu(q)\bar L(q)\,dq .
+\]
+The last integral vanishes.  Because $\int KL\,dq=0$, the stationarity
+condition at an interior minimizer is therefore
+\begin{equation}\label{eq:variationalstationarity}
+\log\frac{K(q\mid y)}{\nu(q)}+\frac{\|y-q\|^2}{2\ell}=C_\ell(y).
+\end{equation}
+Gaussian smoothing also gives $P_Y$ full support.
+Exponentiating and integrating out $q$ gives
+\begin{equation}\label{eq:variationalmultiplier}
+C_\ell(y)=-\frac d2\log(2\pi\ell)-\log P_{\nu,\rm cloud}(y),
+\end{equation}
+by normalization of $K(q\mid y)$. Here,
+\[
+P_{\nu,\rm cloud}(y)=\int\phi_{\ell I_d}(y-q)\,\nu(dq),
+\]
+the normalized density obtained by convolving $\nu$ with $\gamma_{\ell I_d}$. It is positive and finite at every $y$, since $\phi_{\ell I_d}$ is bounded and
+strictly positive.
+With this multiplier identified, exponentiating and normalizing the
+stationarity condition gives
+\begin{equation}\label{eq:forwardgibbsrec}
+P_{Q^*\mid Y_{1c}^d=y}(dq)
+=\frac{\phi_{\ell I_d}(y-q)\,\nu(dq)}{P_{\nu,\rm cloud}(y)},
+\end{equation}
+ as stated in \eqref{eq:forwardgibbs}.
+
+For a general reference measure $\xi$, define the analogous normalized
+cloud-posterior kernel
+\begin{equation}\label{eq:genericcloudkernel}
+K_\xi(y,dq):=\frac{\phi_{\ell I_d}(y-q)}
+{P_{\xi,\rm cloud}(y)}\,\xi(dq),
+\qquad P_{\xi,\rm cloud}(y)=\int\phi_{\ell I_d}(y-j)\,\xi(dj).
+\end{equation}
+
+\begin{remark} These are necessary conditions at a minimizer, not an independent
+attainment assertion: attainment is proved separately in Appendix~\ref{app:rd}.
+For singular or boundary laws, the same posterior formulas are understood in
+Radon--Nikodym form, and the one-sided atom comparison below supplies the
+necessary inequalities without differentiating at the minimizer.\end{remark}
+
+Finally, for every $\xi$ with finite second moment, let
+\[
+\mu_\xi(dq):=\int P_Y(dy)K_\xi(y,dq),
+\qquad
+\mathcal J_\ell(\xi):=-\int\log P_{\xi,\rm cloud}(y)\,P_Y(dy)
+-\frac d2\log(2\pi\ell).
+\]
+Note
+\[
+\mathcal J_\ell(\xi)
+=\mathcal F_\ell(K_\xi)+\KL(\mu_\xi\Vert\xi).
+\]
+To derive this, observe first that
+\[
+\log\frac{dK_\xi(y,\cdot)}{d\xi}(q)
+=\log\phi_{\ell I_d}(y-q)-\log P_{\xi,\rm cloud}(y).
+\]
+Integrating against $K_\xi(y,dq)$ therefore gives the pointwise identity
+\[
+\KL(K_\xi(y,\cdot)\Vert\xi)
++\frac1{2\ell}\int\|y-q\|^2K_\xi(dq)
+=-\log P_{\xi,\rm cloud}(y)-\frac d2\log(2\pi\ell).
+\]
+Expectation over $P_Y$ identifies the right side as $\mathcal J_\ell(\xi)$.
+On the other hand, the marginal KL chain rule gives
+$\mathcal F_\ell(K_\xi)+\KL(\mu_\xi\Vert\xi)$ on the left.  Hence
+\[
+\mathcal J_\ell(\xi)
+=\mathcal F_\ell(K_\xi)+\KL(\mu_\xi\Vert\xi).
+\]
+At $\xi=\nu$, self-consistency gives $K_\nu=K$, $\mu_\nu=\nu$, and hence
+$\mathcal J_\ell(\nu)=\mathcal F_\ell(K)$.  Optimality of the original RD
+trial and nonnegativity of relative entropy therefore give
+$\mathcal J_\ell(\xi)\ge\mathcal J_\ell(\nu)$, including all the atomic
+mixtures used below.  The atom perturbations below also include arbitrary new reproduction atoms,
+so no support-restricted variation is needed for the conclusions.
+
+It remains to compare the minimized reference values at $\nu$ and at an
+atomic perturbation.  For every $j$, define
+\[
+r_j(y):=\frac{\phi_{\ell I_d}(y-j)}{P_{\nu,\rm cloud}(y)},\qquad
+\nu_\varepsilon=(1-\varepsilon)\nu+\varepsilon\delta_j .
+\]
+Then
+\begin{equation}\label{eq:mixturecloud}
+P_{\nu_\varepsilon,\rm cloud}(y)
+=P_{\nu,\rm cloud}(y)\bigl(1+\varepsilon(r_j(y)-1)\bigr).
+\end{equation}
+Because $\nu$ minimizes $\mathcal J_\ell$, the comparison
+$\mathcal J_\ell(\nu_\varepsilon)\ge\mathcal J_\ell(\nu)$ holds.  Dividing
+the resulting inequality by $\varepsilon>0$ gives
+\[
+\E g_\varepsilon(Y_{1c}^d)\le0,\qquad
+g_\varepsilon(y):=\frac1\varepsilon
+\log\frac{P_{\nu_\varepsilon,\rm cloud}(y)}{P_{\nu,\rm cloud}(y)}
+=\frac1\varepsilon\log\bigl(1+\varepsilon(r_j(y)-1)\bigr).
+\]
+For reference, $\log(1+u)\ge u/(1+u)$ for every $u>-1$.  Put
+$a=r_j(y)-1\ge-1$ and $u=\varepsilon a$.  Then
+\[
+g_\varepsilon(y)\ge\frac{a}{1+\varepsilon a}\ge-2
+\qquad(0<\varepsilon\le1/2).
+\]
+The derivative is
+\[
+\frac{d}{d\varepsilon}
+\frac{\log(1+\varepsilon a)}{\varepsilon}
+=\frac{\varepsilon a/(1+\varepsilon a)-\log(1+\varepsilon a)}
+{\varepsilon^2}\le0,
+\]
+again by $\log(1+u)\ge u/(1+u)$.  Thus $g_\varepsilon$ increases as
+$\varepsilon$ decreases.  Moreover, $g_\varepsilon\to r_j-1$ by the limit
+$\log(1+u)/u\to1$ as $u\to0$.  Therefore
+$g_\varepsilon+2$ is nonnegative and increases to $r_j+1$, while
+$\E[g_\varepsilon+2]\le2$.  Monotone convergence yields
+$\E[r_j(Y_{1c}^d)+1]\le2$, proving the all-action inequality
+\eqref{eq:allactions}.  This is a one-sided optimality inequality at every
+test atom $\delta_j$, obtained by comparing minimized reference values.
+
+For the backward law, Bayes' formula and marginal self-consistency give, for
+$\nu$-almost every $q$,
+\[
+P_{Y_{1c}^d\mid Q^*=q}(dy)
+=\frac{\phi_{\ell I_d}(y-q)}{P_{\nu,\rm cloud}(y)}\,P_{Y_{1c}^d}(dy).
+\]
+Completing the square in the normalized Gaussian density gives
+\begin{equation}\label{eq:posteriorgaussianratio}
+\frac{\phi_{\ell I_d}(y-q-\ell t)}{\phi_{\ell I_d}(y-q)}
+=e^{\langle t,y-q\rangle-\ell\|t\|^2/2},
+\end{equation}
+and hence
+\[
+r_{q+\ell t}(y)=r_q(y)e^{\langle t,y-q\rangle-\ell\|t\|^2/2}.
+\]
+The all-action inequality at $j=q+\ell t$ consequently gives
+\[
+\E[r_q(Y_{1c}^d)e^{\langle t,Y_{1c}^d-q\rangle}]
+=\E\!\left[e^{\langle t,Y_{1c}^d-q\rangle}\mid Q^*=q\right]
+\le e^{\ell\|t\|^2/2}.
+\]
+Denote the left side by $M_q(t)$.  It is finite and differentiable near zero,
+and the nonpositive function $M_q(t)-e^{\ell\|t\|^2/2}$ attains its maximum
+zero at $t=0$.  Differentiating there proves
+$\E[Y_{1c}^d-q\mid Q^*=q]=0$.  These are precisely the conditional center and
+subgaussian bound asserted in Lemma~\ref{lem:rd}.  The other two centered
+outputs have the same conditional mean because the added channel noise and
+second input are conditionally independent of $Q^*$ and have zero mean.
+\end{proof}
+
+
+For $w>0$, define the cloud quantity
+\begin{equation}\label{eq:Bw}
+B_w(\nu):=-\int\log\left(\int
+e^{-\|q-j\|^2/(2w)}\,\nu(dj)\right)\nu(dq).
+\end{equation}
+The unnormalized Gaussian kernel is intentional.  If $m_w$ is the density of
+$\nu*\gamma_{wI_d}$, then
+\begin{equation}\label{eq:Bwnormalization}
+-\log m_w(q)=\frac d2\log(2\pi w)
+-\log\int e^{-\|q-j\|^2/(2w)}\,\nu(dj).
+\end{equation}
+Consequently, if $Q\sim\nu$ has a density,
+$G_w\sim\gamma_{wI_d}$ is independent of $Q$, and the displayed entropy and
+divergence are finite, then
+\[
+\KL(P_Q\Vert P_{Q+G_w})+h(Q)
+=-\int\log m_w(q)\,\nu(dq)
+=B_w(\nu)+\frac d2\log(2\pi w).
+\]
+Equivalently, $B_w$ is the entropy--divergence expression on the left after
+subtracting $\frac d2\log(2\pi w)$.  The Gaussian test kernels and density
+ratios in the two information comparisons below produce precisely this
+unnormalized quantity.  The integral definition remains valid when $\nu$ has
+atoms, whereas the entropy expression requires the regularity just stated.
+Centering a reproduction leaves $I(Y_{1c}^d;Q)$ unchanged and only lowers
+its distortion, so $\E Q^*=\E[\E[Y_{1c}^d\mid Q^*]]=\E Y_{1c}^d=0$ is
+consistent with RD optimality and justifies Jensen's use below.  At fixed
+$q$, concavity of the logarithm gives
+\[
+-\log\int e^{-\|q-j\|^2/(2w)}\,\nu(dj)
+\le\int\frac{\|q-j\|^2}{2w}\,\nu(dj).
+\]
+Averaging over $q\sim\nu$ therefore yields the double integral
+\[
+B_w(\nu)\le\frac1{2w}\int\nu(dq)\int\nu(dj)\|q-j\|^2.
+\]
+Now take $J\sim\nu$ independent of $Q^*$, and use zero mean and independence
+in the second-moment calculation to obtain
+\[
+\frac1{2w}\E_{Q^*,J}\|Q^*-J\|^2
+=\frac1{2w}(\E\|Q^*\|^2+\E\|J\|^2)
+=\frac{\E\|Q^*\|^2}{w},
+\]
+where the cross term vanishes.  Moreover, $B_w$
+is nonnegative and nonincreasing in $w$, whereas the normalized-density
+translate need not be nonnegative.
+
+The next sections also condition on the analytic reproduction $Q^*$, not only on the original coding auxiliary $U$.  Here $q$ ranges over values of $Q^*$; these are conditional components of the RD residual and should not be confused with $D_1(u)$ in the block-deficit notation.  For the centered state we use
+\[
+D_{1,q}:=\KL(P_{Y_{1c}^d\mid Q^*=q}\|\gamma_{q,(1+P_V)I_d}),\qquad
+D_{\hat{Y}_1,q}:=\KL(P_{\hat{Y}_1^d-m_u\mid Q^*=q}\|\gamma_{q,(P_V+a^{-2})I_d}),
+\]
+\[
+D_{2,q}:=\KL(P_{(Y_2')^d-m_u\mid Q^*=q}\|\gamma_{q,(P_V+a^{-2}+P_2')I_d}).
+\]
+Their averaged finiteness follows from Lemma~\ref{lem:finiteness} and the RD
+finite-information bounds.
+
+\section{Two information comparisons}\label{sec:information}
+
+\subsection{Intermediate receiver comparison}
+
+\begin{lemma}\label{lem:rho7}
+Let $\beta>1$ and $\ell>0$, put $\theta=1/\beta$, $\alpha=N_2/\ell$, and
+$w=P_V+a^{-2}+P_2'$, and suppose
+\[
+4\alpha\bigl[\ell(1-\theta)^2+w\theta\bigr]
+\le(1-\theta)(w-4\ell).
+\]
+Let $G_w\sim\gamma_{wI_d}$ be independent of $Q^*$.  Whenever $Q^*$ has a
+density and its entropy and the displayed divergence are finite, write
+$N(Q^*):=(2\pi e)^{-1}e^{2h(Q^*)/d}$ for its normalized entropy power.  Then
+\begin{equation}\label{eq:firstcomparison}
+\boxed{\beta I(Q^*;\hat{Y}_1^d)\ge I(Q^*;Y_{1c}^d)+(\beta-1)
+\left[\KL(P_{Q^*}\Vert P_{Q^*+G_w})+\frac d2\log\frac{eN(Q^*)}{w}\right].}
+\end{equation}
+\end{lemma}
+
+\begin{remark}[Notation and general kernel form]
+Only the entropy-minus-constant term is rewritten:
+$h(Q^*)-\frac d2\log(2\pi w)=\frac d2\log(eN(Q^*)/w)$; the KL divergence is
+unchanged.  For general $\nu$, including atoms, replace the bracket by
+$B_w(\nu)$ as defined in \eqref{eq:Bw}.  The two formulations agree by the
+identity following \eqref{eq:Bwnormalization} whenever the entropy-power form is
+defined.  The proof and the later sections use this general kernel form.
+\end{remark}
+
+\begin{proof}
+For $r>0$, introduce a
+separate synthetic receiver observation
+\[
+Y_1^\dagger=Q^*+G_{\ell/r},
+\]
+where $G_{\ell/r}\sim\gamma_{(\ell/r)I_d}$ is independent of $Q^*$ and of
+all original channel variables.  Its marginal density is
+\[
+P_{Y_1^\dagger}(y)=\int\phi_{(\ell/r)I_d}(y-q)\,\nu(dq).
+\]
+The marginal KL chain rule therefore yields
+\[
+\begin{aligned}
+&\KL(P_{Q^*,\hat{Y}_1^d}\Vert P_{Q^*}\otimes P_{\hat{Y}_1^d})
+-\int P_{Q^*,\hat{Y}_1^d}(dy,dq)\log\frac{dP_{Q^*,Y_1^\dagger}}{d(P_{Q^*}P_{Y_1^\dagger})}(y,q)\\
+&\qquad=\KL(P_{Q^*,\hat{Y}_1^d}\Vert P_{Q^*,Y_1^\dagger})
+-\KL(P_{\hat{Y}_1^d}\Vert P_{Y_1^\dagger})\ge0.
+\end{aligned}
+\]
+Consequently,
+\begin{equation}\label{eq:posteriorKL}
+I(Q^*;\hat{Y}_1^d)
+\ge\int P_{Q^*,\hat{Y}_1^d}(dy,dq)\log\frac{dP_{Q^*,Y_1^\dagger}}{d(P_{Q^*}P_{Y_1^\dagger})}(y,q)
+=\E\log\frac{e^{-r\|\hat{Y}_1^d-Q^*\|^2/(2\ell)}}
+{\int e^{-r\|\hat{Y}_1^d-j\|^2/(2\ell)}\,\nu(dj)}.
+\end{equation}
+Since $\hat{Y}_1^d=Y_{1c}^d+G_{N_2}^d$, expanding the square gives
+\[
+\|\hat{Y}_1^d-j\|^2-\|\hat{Y}_1^d-Q^*\|^2
+=\|Q^*-j\|^2+2\langle Y_{1c}^d-Q^*+G_{N_2}^d,Q^*-j\rangle .
+\]
+Consequently, after factoring out $e^{-r\|\hat{Y}_1^d-Q^*\|^2/(2\ell)}$,
+the right-hand side of \eqref{eq:posteriorKL} becomes
+\[
+-\E\log\int\exp\left(-\frac{r\|Q^*-j\|^2}{2\ell}
+-\frac{r\langle Y_{1c}^d-Q^*+G_{N_2}^d,Q^*-j\rangle}{\ell}\right)\nu(dj).
+\]
+For each fixed $Q^*$, $Y_{1c}^d$, and $j$, put
+\[
+F_j(G_{N_2}^d):=\exp\left(-\frac{r\|Q^*-j\|^2}{2\ell}
+-\frac{r\langle Y_{1c}^d-Q^*+G_{N_2}^d,Q^*-j\rangle}{\ell}\right).
+\]
+First apply conditional Jensen for $-\log$:
+\[
+\E_{G_{N_2}^d}\!\left[-\log\int F_j(G_{N_2}^d)\,\nu(dj)\right]
+\ge-\log\E_{G_{N_2}^d}\!\left[\int F_j(G_{N_2}^d)\,\nu(dj)\right].
+\]
+Next use Fubini to interchange the expectation and the integral, giving
+\[
+-\log\E_{G_{N_2}^d}\!\left[\int F_j(G_{N_2}^d)\,\nu(dj)\right]
+=-\log\int\E_{G_{N_2}^d}[F_j(G_{N_2}^d)]\,\nu(dj).
+\]
+The Gaussian moment formula now yields
+\[
+\E_{G_{N_2}^d}[F_j(G_{N_2}^d)]
+=\exp\left[-\frac{(r-\alpha r^2)\|Q^*-j\|^2}{2\ell}
+-\frac{r\langle Y_{1c}^d-Q^*,Q^*-j\rangle}{\ell}\right],
+\]
+where $\alpha=N_2/\ell$.
+Indeed, the last exponent comes from
+\[
+-\frac{r\|Q^*-j\|^2}{2\ell}
++\frac{N_2r^2\|Q^*-j\|^2}{2\ell^2}
+=-\frac{(r-\alpha r^2)\|Q^*-j\|^2}{2\ell}.
+\]
+Substituting back gives
+\begin{equation}\label{eq:afterz2}
+I(Q^*;\hat{Y}_1^d)\ge\E\left[-\log\int
+\exp\left(-\frac{(r-\alpha r^2)\|Q^*-j\|^2}{2\ell}
+-\frac{r\langle Y_{1c}^d-Q^*,Q^*-j\rangle}{\ell}\right)\nu(dj)\right].
+\end{equation}
+Choose
+\begin{equation}\label{eq:rstar}
+r=\frac{1+\theta}{2[1+\alpha(1-\theta)]},\qquad
+u_0=\frac{r-\theta}{1-\theta},\qquad
+v=u_0-\frac{\alpha r^2}{1-\theta}.
+\end{equation}
+Then $r=\theta+(1-\theta)u_0$ and
+$r-\alpha r^2=\theta+(1-\theta)v$.  If
+\[
+\begin{aligned}
+A_j&=\exp\left(-\frac{\|Q^*-j\|^2}{2\ell}
+-\frac{\langle Y_{1c}^d-Q^*,Q^*-j\rangle}{\ell}\right),\\
+B_j&=\exp\left(-\frac{v\|Q^*-j\|^2}{2\ell}
+-\frac{u_0\langle Y_{1c}^d-Q^*,Q^*-j\rangle}{\ell}\right),
+\end{aligned}
+\]
+the integrand in \eqref{eq:afterz2} is
+$A_j^\theta B_j^{1-\theta}$.  For each fixed $(y,q)$, evaluate the two
+kernels at $(Y_{1c}^d,Q^*)=(y,q)$.  H\"older's inequality with exponents
+$1/\theta$ and $1/(1-\theta)$, applied only to the integration with
+respect to $\nu(dj)$, gives
+\[
+\int A_j^\theta B_j^{1-\theta}\,\nu(dj)
+\le
+\left(\int A_j\,\nu(dj)\right)^\theta
+\left(\int B_j\,\nu(dj)\right)^{1-\theta}.
+\]
+Taking negative logarithms at the same fixed $(y,q)$ gives
+\[
+-\log\int A_j^\theta B_j^{1-\theta}\,\nu(dj)
+\ge-\theta\log\int A_j\,\nu(dj)
+-(1-\theta)\log\int B_j\,\nu(dj).
+\]
+Only now take the expectation over the joint law of $(Q^*,Y_{1c}^d)$.
+Substituting into \eqref{eq:afterz2} therefore gives
+\begin{equation}\label{eq:holderexpectation}
+I(Q^*;\hat{Y}_1^d)\ge-\theta\E\log\int A_j\,\nu(dj)
+-(1-\theta)\E\log\int B_j\,\nu(dj).
+\end{equation}
+To identify the first term, substitute the definition of $A_j$.
+Completing the square gives
+\[
+A_j=\exp\left(\frac{\|Y_{1c}^d-Q^*\|^2-\|Y_{1c}^d-j\|^2}{2\ell}\right)
+=\frac{\phi_{\ell I_d}(Y_{1c}^d-j)}{\phi_{\ell I_d}(Y_{1c}^d-Q^*)},
+\]
+where the Gaussian normalizing constants cancel in the ratio.  The
+definition of $P_{\nu,\rm cloud}$ therefore yields
+\[
+\int A_j\,\nu(dj)
+=\frac{\int\phi_{\ell I_d}(Y_{1c}^d-j)\,\nu(dj)}
+{\phi_{\ell I_d}(Y_{1c}^d-Q^*)}
+=\frac{P_{\nu,\rm cloud}(Y_{1c}^d)}
+{\phi_{\ell I_d}(Y_{1c}^d-Q^*)}.
+\]
+Consequently,
+\[
+-\log\int A_j\,\nu(dj)
+=\log\frac{\phi_{\ell I_d}(Y_{1c}^d-Q^*)}
+{P_{\nu,\rm cloud}(Y_{1c}^d)}.
+\]
+The forward Gibbs identity \eqref{eq:forwardgibbs} says that, at fixed
+$(y,q)$, this ratio is precisely the density
+\[
+\frac{dP_{Q^*\mid Y_{1c}^d=y}}{d\nu}(q)
+=\frac{\phi_{\ell I_d}(y-q)}{P_{\nu,\rm cloud}(y)}.
+\]
+Averaging over the actual joint law thus gives
+\[
+-\E\log\int A_j\,\nu(dj)
+=\int P_{Y_{1c}^d}(dy)\int P_{Q^*\mid Y_{1c}^d=y}(dq)
+\log\frac{\phi_{\ell I_d}(y-q)}{P_{\nu,\rm cloud}(y)}.
+\]
+By the forward Gibbs density just displayed, this is
+\[
+\int P_{Y_{1c}^d}(dy)\,\KL(P_{Q^*\mid Y_{1c}^d=y}\Vert\nu)
+=I(Q^*;Y_{1c}^d).
+\]
+Hence the first term on the right of \eqref{eq:holderexpectation} is exactly
+$\theta I(Q^*;Y_{1c}^d)$.  Separately, for the second logarithm in
+\eqref{eq:holderexpectation}, condition on $Q^*=q$ and complete the square:
+\[
+-\frac{v\|q-j\|^2}{2\ell}
+-\frac{u_0\langle Y_{1c}^d-q,q-j\rangle}{\ell}
+=-\frac{(v-u_0^2)\|q-j\|^2}{2\ell}
++\log\frac{\phi_{\ell I_d}(Y_{1c}^d-q+u_0(q-j))}
+{\phi_{\ell I_d}(Y_{1c}^d-q)}.
+\]
+The conditional MGF bound \eqref{eq:conditionalmgf}, evaluated at
+$t=-u_0(q-j)/\ell$, therefore gives
+\[
+\E\left[\frac{\phi_{\ell I_d}(Y_{1c}^d-q+u_0(q-j))}
+{\phi_{\ell I_d}(Y_{1c}^d-q)}\,\middle|\,Q^*=q\right]\le1.
+\]
+Exponentiating the completed-square identity and averaging consequently yield
+\[
+\E[B_j\mid Q^*=q]\le e^{-(v-u_0^2)\|q-j\|^2/(2\ell)}.
+\]
+Conditional Jensen and Fubini now give, whenever $v-u_0^2>0$,
+\[
+\begin{aligned}
+&\E[-\log\int B_j\,\nu(dj)\mid Q^*=q]\\
+&\quad=\E\left[-\log\int\exp\left(-\frac{v\|q-j\|^2}{2\ell}
+-\frac{u_0\langle Y_{1c}^d-q,q-j\rangle}{\ell}\right)\nu(dj)
+\,\middle|\,Q^*=q\right]\\
+&\quad\ge-\log\int\E[B_j\mid Q^*=q]\,\nu(dj)\\
+&\quad\ge-\log\int e^{-(v-u_0^2)\|q-j\|^2/(2\ell)}\nu(dj).
+\end{aligned}
+\]
+Consequently, with $w_0=\ell/(v-u_0^2)$,
+\begin{equation}\label{eq:beforeconstant}
+I(Q^*;\hat{Y}_1^d)\ge\theta I(Q^*;Y_{1c}^d)+(1-\theta)B_{w_0}(\nu).
+\end{equation}
+
+A direct simplification of \eqref{eq:rstar} yields, with
+$D=1+\alpha(1-\theta)$,
+\[
+v-u_0^2=\frac{1-\theta-4\alpha\theta}{4(1-\theta)D}.
+\]
+Consequently, recalling that $w_0=\ell/(v-u_0^2)$,
+\[
+w_0=\frac{4\ell(1-\theta)D}{1-\theta-4\alpha\theta}.
+\]
+The hypothesis of the lemma rearranges to
+\[
+4\ell(1-\theta)D\le w(1-\theta-4\alpha\theta).
+\]
+Its left side is positive, so this forces $1-\theta-4\alpha\theta>0$.
+Hence $v-u_0^2>0$, $w_0>0$, and $w_0\le w$.  Since $B_w$ is nonincreasing,
+\eqref{eq:beforeconstant} remains true with $w=P_V+a^{-2}+P_2'$ in place of
+$w_0$.  Multiplying by $\beta=1/\theta$ proves the kernel form of
+\eqref{eq:firstcomparison}; the preceding remark gives the displayed
+entropy-power form in the regular case.
+
+The two-sided logarithmic bounds and the coefficient positivity needed here
+are proved in Proposition~\ref{prop:logintegrability}
+(Appendix~\ref{app:rd}).
+\end{proof}
+
+\subsection{Late cloud comparison}
+
+\begin{lemma}\label{lem:rho8}
+Put $w=P_V+a^{-2}+P_2'$ and define
+\[
+D_{2,q}:=\KL(P_{(Y_2')^d-m_u\mid Q^*=q}\Vert\gamma_{q,wI_d}).
+\]
+Let $G_w\sim\gamma_{wI_d}$ be independent of $Q^*$.  Whenever $Q^*$ has a
+density and its entropy and the displayed divergence are finite,
+\begin{equation}\label{eq:secondcomparison}
+\boxed{h((Y_2')^d)-\frac{\E\|(Y_2')^d-m_u-Q^*\|^2}{2w}
+\le\KL(P_{Q^*}\Vert P_{Q^*+G_w})+h(Q^*).}
+\end{equation}
+\end{lemma}
+
+\begin{remark}[Entropy expansion and general kernel form]
+The conditional mean identity $\E[(Y_2')^d-m_u\mid Q^*]=Q^*$ and the Gaussian
+cross-entropy identity give
+\[
+\E_{Q^*}D_{2,Q^*}=-h((Y_2')^d\mid Q^*)+\frac d2\log(2\pi w)
++\frac{\E\|(Y_2')^d-m_u-Q^*\|^2}{2w}.
+\]
+For general $\nu$, including atoms, the comparison is
+$I(Q^*;(Y_2')^d)-\E_{Q^*}D_{2,Q^*}\le B_w(\nu)$, with $B_w$ as in
+\eqref{eq:Bw}.  By the expansion above, this is equivalently
+\[
+h((Y_2')^d)-\frac d2\log(2\pi w)
+-\frac{\E\|(Y_2')^d-m_u-Q^*\|^2}{2w}\le B_w(\nu).
+\]
+When the entropy form is defined, the identity following
+\eqref{eq:Bwnormalization} gives the boxed display after cancelling the common
+$-\frac d2\log(2\pi w)$ on both sides.  The proof and the later sections use
+the general kernel form.
+\end{remark}
+
+\begin{proof}
+Let $M=\nu*\gamma_{(P_V+a^{-2}+P_2')I_d}$ have density $m$, and let $R$ denote
+the law of $(Y_2')^d-m_u$.  Define
+\[
+f_q(y):=\log\frac{\phi_{q,(P_V+a^{-2}+P_2')I_d}(y)}{m(y)}.
+\]
+The second form of $f_q$ below uses the same Gaussian-square factorization
+as the calculation immediately after \eqref{eq:posteriorKL}.  Indeed,
+\[
+\|y-j\|^2-\|y-q\|^2
+=\|q-j\|^2+2\langle y-q,q-j\rangle.
+\]
+Consequently,
+\[
+\begin{aligned}
+m(y)
+&=\int\phi_{(P_V+a^{-2}+P_2')I_d}(y-j)\,\nu(dj)\\
+&=\phi_{q,(P_V+a^{-2}+P_2')I_d}(y)
+\int\exp\left[-\frac{\|q-j\|^2}{2(P_V+a^{-2}+P_2')}
+-\frac{\langle y-q,q-j\rangle}{P_V+a^{-2}+P_2'}\right]\nu(dj).
+\end{aligned}
+\]
+The Gaussian normalizing constants cancel in the ratio.  Taking logarithms
+therefore gives, just as near \eqref{eq:posteriorKL},
+\[
+f_q(y)
+=-\log\int\exp\left[-\frac{\|q-j\|^2}{2(P_V+a^{-2}+P_2')}
+-\frac{\langle y-q,q-j\rangle}{P_V+a^{-2}+P_2'}\right]\nu(dj).
+\]
+
+We now compute the average conditional divergence against $M$ in two ways.
+First, the relative-entropy chain rule, with first marginal $P_{Q^*}=\nu$,
+gives
+\[
+\E_{Q^*}\KL(P_{(Y_2')^d-m_u\mid Q^*}\|M)
+=I(Q^*;(Y_2')^d)+\KL(R\|M).
+\]
+For the second way, fix $q$ and compare the references $M$ and
+$\gamma_{q,(P_V+a^{-2}+P_2')I_d}$.  The logarithm of their density ratio is
+precisely $f_q(y)$.  Integrating it against the conditional output law gives
+\[
+\begin{aligned}
+&\KL(P_{(Y_2')^d-m_u\mid Q^*=q}\|M)-D_{2,q}\\
+&\quad=\int P_{(Y_2')^d-m_u\mid Q^*=q}(dy)
+\log\frac{\phi_{q,(P_V+a^{-2}+P_2')I_d}(y)}{m(y)}.
+\end{aligned}
+\]
+By the definition of $f_q$, the right side is
+$\E[f_q((Y_2')^d-m_u)\mid Q^*=q]$.  Averaging over $q\sim\nu$ therefore gives
+\[
+\E_{Q^*}\KL(P_{(Y_2')^d-m_u\mid Q^*}\|M)
+=\E_{Q^*}D_{2,Q^*}+\E f_{Q^*}((Y_2')^d-m_u).
+\]
+Equating these two evaluations and dropping the nonnegative term
+$\KL(R\|M)$ yields
+\begin{equation}\label{eq:cloudchain}
+I(Q^*;(Y_2')^d)-\E_{Q^*}D_{2,Q^*}
+=\E f_{Q^*}((Y_2')^d-m_u)-\KL(R\|M)
+\le\E f_{Q^*}((Y_2')^d-m_u).
+\end{equation}
+
+Next, differentiating the kernel form of $f_q$ twice identifies it as a
+negative log-partition function:
+\[
+\nabla_y^2f_q(y)
+=-\frac{\Sigma_{P_V+a^{-2}+P_2'}(y)}{(P_V+a^{-2}+P_2')^2},
+\]
+where $\Sigma_{P_V+a^{-2}+P_2'}(y)$ is the posterior covariance of $j$ under
+the displayed kernel.  A covariance matrix is positive semidefinite, so $f_q$
+is concave.  Conditional Jensen and the common-center identity thus give
+\[
+\E[f_q((Y_2')^d-m_u)\mid Q^*=q]\le f_q(q).
+\]
+Substituting $y=q$ into the definition of $f_q$ also shows
+\[
+f_q(q)=-\log\int e^{-\|q-j\|^2/(2(P_V+a^{-2}+P_2'))}\nu(dj).
+\]
+Averaging the conditional Jensen inequality over $q\sim\nu$ and using
+\eqref{eq:Bw} consequently give
+\[
+\E f_{Q^*}((Y_2')^d-m_u)\le\E f_{Q^*}(Q^*)=B_{P_V+a^{-2}+P_2'}(\nu).
+\]
+
+Combining \eqref{eq:cloudchain} with this estimate records both nonnegative
+slacks exactly: the first bracket below is nonnegative by the conditional
+Jensen estimate just proved, and relative entropy is nonnegative.  Thus
+\[
+\mathcal R_{\rm cloud}
+=\bigl[B_{P_V+a^{-2}+P_2'}(\nu)-\E f_{Q^*}((Y_2')^d-m_u)\bigr]+\KL(R\|M)\ge0.
+\]
+This proves the kernel form in the preceding remark.  In the regular case,
+the expansion in the same remark and the identity following
+\eqref{eq:Bwnormalization} give the boxed form of \eqref{eq:secondcomparison}.
+The required logarithmic integrability follows from the quadratic bounds and
+Gaussian smoothing.
+\end{proof}
+
+\section{The rotation component}\label{sec:rotation}
+
+The remaining analytic input is a dimension-independent OU contraction
+\cite{Stam59}.
+A centered vector $H$ is directionally $K$-subgaussian if
+\[
+\E e^{\langle t,H\rangle}\le e^{K\|t\|^2/2}
+\qquad(t\in\R^d).
+\]
+
+\begin{lemma}[Strengthened OU contraction]\label{lem:rotation}
+Let $K\ge1$, let $H$ be centered and directionally $K$-subgaussian with
+$\KL(P_H\|\gamma_{I_d})<\infty$, and let $G\sim\gamma_{I_d}$ be
+independent.  For $H_z=\sqrt zH+\sqrt{1-z}G$,
+\begin{equation}\label{eq:rotationbound}
+\boxed{\KL(P_{H_z}\|\gamma_{I_d})
+\le z^{1+1/(K+2)}\KL(P_H\|\gamma_{I_d}),\qquad0\le z\le1.}
+\end{equation}
+\end{lemma}
+
+The proof, which includes the strengthened Gaussian log-Sobolev step and all
+regularization limits, is given in Appendix~\ref{app:rotation}.
+
+We now specialize $\ell=8(1+P_V)$, which is first needed for the
+8-subgaussian normalization below.  This choice also satisfies the general
+hypothesis of Lemma~\ref{lem:rho7}.  Indeed, under the contact relations and
+threshold, with $\theta=1/\beta$, $\alpha=N_2/\ell$, and
+$D=1+\alpha(1-\theta)$,
+\[
+\frac{\theta}{1-\theta}=\frac1{\beta-1}\le\frac{1+P_V}{N_2},
+\qquad
+4\alpha\frac{\theta}{1-\theta}\le\frac12.
+\]
+The formulas at the end of the proof of Lemma~\ref{lem:rho7} therefore give
+\[
+v-u_0^2\ge\frac1{8D}>0,\qquad
+0<w_0\le8\ell D=64(1+P_V)+8N_2\le P_V+a^{-2}+P_2',
+\]
+where the last inequality uses the threshold and $(1+P_V)\le P_1+1$.  By the
+exact rearrangement in that proof, this verifies its parameter hypothesis.
+
+For $\nu$-almost every $q$, restrict to the Gibbs-regularity set on which
+$D_{1,q}<\infty$; the averaged finiteness established in
+Section~\ref{sec:rd} makes the excluded null set immaterial below.  On this
+set, apply Lemma~\ref{lem:rotation} conditionally on $Q^*=q$ to
+$H=(Y_{1c}^d-q)/\sqrt{(1+P_V)}$, which is $8$-subgaussian by
+\eqref{eq:conditionalmgf}.  Since
+\[
+\frac{\hat{Y}_1^d-m_u-q}{\sqrt{P_V+a^{-2}}}
+=\sqrt{\frac{1+P_V}{P_V+a^{-2}}}\,H+\sqrt{1-\frac{1+P_V}{P_V+a^{-2}}}\,\frac{G_{N_2}^d}{\sqrt{N_2}},
+\]
+we obtain, with $z=(1+P_V)/(P_V+a^{-2})$,
+\begin{equation}\label{eq:componentrotation}
+D_{\hat{Y}_1,q}\le z^{11/10}D_{1,q}.
+\end{equation}
+
+The threshold makes the coefficient at most one.  Indeed, put $x=N_2/(1+P_V)$.
+Then
+\[
+\beta z^{11/10}=(1+N_2/P_2')(1+x)^{-1/10}
+\]
+and
+\[
+\frac{x}{(1+x)^{1/10}-1}
+=\sum_{j=0}^9(1+x)^{j/10}
+\le10+\frac92x.
+\]
+The threshold and $(1+P_V)\le P_1+1$ imply
+\[
+P_2'\ge63(1+P_V)+7N_2\ge10(1+P_V)+\frac92N_2
+\ge\frac{N_2}{(1+x)^{1/10}-1}.
+\]
+Thus $\beta z^{11/10}\le1$, and averaging
+\eqref{eq:componentrotation} gives
+\begin{equation}\label{eq:rotationsign}
+\boxed{\E_{Q^*}[\beta D_{\hat{Y}_1,Q^*}-D_{1,Q^*}]\le0.}
+\end{equation}
+
+\section{Reassembly and proof of the main theorem}\label{sec:reassembly}
+
+For any centered output $Y\in\{Y_{1c}^d,\hat{Y}_1^d-m_u,(Y_2')^d-m_u\}$ with reference
+variance $v$, the relative-entropy chain rule gives
+\[
+\E_{Q^*}\KL(P_{Y\mid Q^*}\|\gamma_{vI_d})
+=I(Q^*;Y)+\KL(P_Y\|\gamma_{vI_d}).
+\]
+Also, since $\E[Y\mid Q^*]=Q^*$,
+\[
+\KL(P_{Y\mid Q^*=q}\|\gamma_{vI_d})
+-\KL(P_{Y\mid Q^*=q}\|\gamma_{q,vI_d})
+=\frac{\|q\|^2}{2v}.
+\]
+Combining these identities yields
+\begin{equation}\label{eq:meanKL}
+\KL(P_Y\|\gamma_{vI_d})
+=\E_{Q^*}D_{Y,Q^*}+\frac{\E\|Q^*\|^2}{2v}-I(Q^*;Y),
+\end{equation}
+where $D_{Y,Q^*}$ is the corresponding Gaussian-centered component
+divergence.  Equation~\eqref{eq:meanKL} is simply the relative-entropy chain
+rule combined with this mean shift: conditional KL averages become mutual
+informations, and the Gaussian reference mean contributes the additional
+quadratic term.  The elementary decomposition is the one underlying
+Definition~4 and the proof of Theorem~4 of \cite{AGKN13} in a finite-alphabet
+setting; here it is verified directly for continuous laws and isotropic
+Gaussian references.  No strong-DPI or hypercontractivity coefficient is
+being applied.
+
+Apply \eqref{eq:meanKL} to $Y_{1c}^d,\hat{Y}_1^d-m_u,(Y_2')^d-m_u$ with weights
+$1,-\beta,(\beta-1)$.  The common $\E\|Q^*\|^2$ term cancels by the second identity in
+\eqref{eq:contactidentities}.  Exact regrouping gives
+\begin{equation}\label{eq:residualdecomposition}
+\boxed{\Gamma=\mathcal R_{\rm rot}+\mathcal R_{\rm post}+(\beta-1)\mathcal R_{\rm cloud},}
+\end{equation}
+where
+\[
+\mathcal R_{\rm rot}:=\E_{Q^*}[D_{1,Q^*}-\beta D_{\hat{Y}_1,Q^*}],\qquad
+\mathcal R_{\rm post}:=\beta I(Q^*;\hat{Y}_1^d)-I(Q^*;Y_{1c}^d)-(\beta-1)B_{P_V+a^{-2}+P_2'}(\nu),
+\]
+\[
+\mathcal R_{\rm cloud}:=B_{P_V+a^{-2}+P_2'}(\nu)-I(Q^*;(Y_2')^d)+\E_{Q^*}D_{2,Q^*}.
+\]
+After cancelling the common cloud term, this also has the traditional
+conditional-information form
+\[
+\Gamma=\mathcal R_{\rm rot}
++(\beta-1)\left[I(Q^*;\hat{Y}_1^d\mid(Y_2')^d)+\E_{Q^*}D_{2,Q^*}\right]
+-I(Q^*;Y_{1c}^d\mid \hat{Y}_1^d).
+\]
+Ordinary data processing does not sign this last expression; the preceding
+RD/Gibbs comparisons are what establish the required domination.
+
+Equation \eqref{eq:rotationsign} and Lemmas~\ref{lem:rho7} and
+\ref{lem:rho8} show that all three terms are nonnegative.  This proves the
+vector residual lemma~\ref{lem:residual}.
+
+Finally, Proposition~\ref{prop:deficit} gives
+\[
+\Phi_n-n\Phi_G(P_V)=-D_0-\E_U\Gamma(U)\le0
+\]
+for every centered trial, and hence for every admissible trial after global
+centering.  Independent repetition of the physical Gaussian trial has
+$\Phi_n=n\Phi_G(P_V)$, proving Theorem~\ref{thm:main}.
+Proposition~\ref{prop:envelope} and Corollary~\ref{cor:code} then give the
+power-envelope and weighted coding statements.  \proofend
+
+
+\bigskip
+
+\begin{thebibliography}{9}
+
+\bibitem{Costa85}
+M.~H.~M.~Costa,
+\newblock On the Gaussian interference channel,
+\newblock \emph{IEEE Transactions on Information Theory}, vol.~31, no.~5,
+pp.~607--615, 1985.
+
+\bibitem{Sato78}
+H.~Sato,
+\newblock On degraded Gaussian two-user channels,
+\newblock \emph{IEEE Transactions on Information Theory}, vol.~24, no.~5,
+pp.~637--640, 1978.
+
+\bibitem{AJN22}
+V.~Anantharam, V.~Jog, and C.~Nair,
+\newblock Unifying the Brascamp--Lieb inequality and the entropy power
+inequality,
+\newblock \emph{IEEE Transactions on Information Theory}, vol.~68, no.~12,
+pp.~7665--7684, 2022.
+
+\bibitem{GN14}
+Y.~Geng and C.~Nair,
+\newblock The capacity region of the two-receiver Gaussian vector broadcast
+channel with private and common messages,
+\newblock \emph{IEEE Transactions on Information Theory}, vol.~60, no.~4,
+pp.~2087--2104, 2014.
+
+\bibitem{AGKN13}
+V.~Anantharam, A.~Gohari, S.~Kamath, and C.~Nair,
+\newblock On maximal correlation, hypercontractivity, and the data processing
+inequality studied by Erkip and Cover,
+\newblock arXiv:1304.6133, 2013.
+
+\bibitem{CT06}
+T.~M.~Cover and J.~A.~Thomas,
+\newblock \emph{Elements of Information Theory},
+\newblock second edition, Wiley, Hoboken, NJ, 2006.
+
+\bibitem{Stam59}
+A.~J.~Stam,
+\newblock Some inequalities satisfied by the quantities of information of
+Fisher and Shannon,
+\newblock \emph{Information and Control}, vol.~2, pp.~101--112, 1959.
+
+\end{thebibliography}
+
+\appendix
+\section{RD and entropy regularity}\label{app:rd}
+
+This appendix collects the attainment and integrability arguments used in the
+main text.  No result here introduces a coding interpretation of the
+rate--distortion reproduction.
+
+\subsection{Entropy and divergence finiteness}
+
+\begin{proof}[Proof of Lemma~\ref{lem:finiteness}]
+Here $G_\tau$ is independent of $(U,R)$, and
+$\E[\|R\|^2\mid U=u]<\infty$ for almost every $u$.  Gaussian maximum
+entropy and the finite second moment give $h(Y)<\infty$,
+while independence of the nondegenerate Gaussian component gives
+$h(Y)\ge h(G_\tau)>-\infty$.  The same bounds hold conditionally, and
+Jensen makes the logarithmic upper bound integrable over $U$.  The usual
+bounded-density and equicontinuity properties of Gaussian convolution are
+recorded in Geng--Nair \cite[Appendix~II-A, Remark~13 and
+Proposition~16]{GN14}.  The Gaussian
+cross-entropy identity
+\[
+\KL(P_Y\|\gamma_{m,vI_d})
+=-h(Y)+\frac d2\log(2\pi v)+\frac{\E\|Y-m\|^2}{2v}
+\]
+proves the first divergence assertion and its averaged conditional version.
+Finally,
+\[
+\E_{Q^*}\KL(P_{Y\mid Q^*}\|\gamma_{vI_d})
+=I(Q^*;Y)+\KL(P_Y\|\gamma_{vI_d})<\infty.
+\]
+Changing the reference mean from zero to $Q^*$ changes the logarithmic ratio
+by an integrable quadratic expression in $(Q^*,Y)$.
+\end{proof}
+
+\subsection{Attainment of the rate--distortion minimizer}
+
+\begin{proof}[Proof of Lemma~\ref{lem:rd}]
+The constant reproduction $Q^*=0$ has finite cost.  Choose a minimizing
+sequence $(Y_{1c}^d,Q_n)$ with objective values at most $K_0$.  Its distortions are
+bounded and
+\[
+\E\|Q_n\|^2\le2\E\|Y_{1c}^d\|^2+4\ell K_0 .
+\]
+Thus, for $V_n=(Y_{1c}^d,Q_n)$, the second-moment matrices satisfy
+$\E[V_nV_n^T]\preceq CI_{2d}$ for a finite $C$.  Proposition~17 of
+\cite{GN14} therefore gives tightness, and Prokhorov's theorem gives a
+weakly convergent subsequence \cite[Appendix~II-A, Theorem~4]{GN14}.
+The first marginal of the limiting law remains $P_{Y_{1c}^d}$.
+
+Mutual information is the relative entropy of the joint law against the
+product of its marginals, and both vary along the sequence.  The variational
+formula
+\[
+D(P\|R)=\sup_{\phi\in C_b}\left\{\int\phi\,dP-
+\log\int e^\phi\,dR\right\}
+\]
+makes $(P,R)\mapsto D(P\|R)$ jointly lower semicontinuous under weak
+convergence, since every map in the supremum is weakly continuous.  This
+proves lower semicontinuity of mutual information, including the varying
+product reference.  Truncating the quadratic distortion and using monotone
+convergence prove its lower semicontinuity.  Hence the limiting joint law
+attains the infimum.  Its finite objective gives finite mutual information
+and distortion, and the same inequality as above bounds $\E\|Q^*\|^2$.
+\end{proof}
+
+\subsection{Two-sided logarithmic integrability}
+
+\begin{proposition}\label{prop:logintegrability}
+Use the notation and finite-moment hypotheses of Section~\ref{sec:rd} and
+of Lemmas~\ref{lem:rho7} and~\ref{lem:rho8}.  The following two-sided
+bounds justify their logarithmic expectations and conditional Jensen steps.
+For $c>0$ and $d_0\in\R$, put
+\[
+L_{c,d_0}(q,z):=-\log\int\exp\left(-\frac{c\|q-j\|^2}{2\ell}
+-\frac{d_0\langle z,q-j\rangle}{\ell}\right)\nu(dj).
+\]
+Completing the square and then applying Jensen's inequality give
+\[
+-\frac{d_0^2\|z\|^2}{2c\ell}\le L_{c,d_0}(q,z)
+\le\frac c{2\ell}\E_j\|q-j\|^2+\frac{d_0}{\ell}\E_j\langle z,q-j\rangle .
+\]
+Both sides are integrable for $z=Y_{1c}^d-Q^*$ and
+$z=Y_{1c}^d-Q^*+G_{N_2}^d$, because
+$\E\|Y_{1c}^d\|^2$, $\E\|Q^*\|^2$, and the input and noise second moments are finite.
+The same estimate applies to the late-cloud logarithm with $z$ replaced by
+the output variable.  Also, $v-u_0^2>0$ gives $v>0$ and
+$r-\alpha r^2=\theta+(1-\theta)v>0$, so every displayed kernel has the
+required positive quadratic coefficient.  These explicit two-sided bounds
+justify every logarithmic expectation and conditional Jensen step in
+\eqref{eq:posteriorKL}--\eqref{eq:beforeconstant} and in Lemma~\ref{lem:rho8}.
+
+\end{proposition}
+
+
+\section{Proof of the strengthened OU contraction}\label{app:rotation}
+
+This appendix proves Lemma~\ref{lem:rotation}.  Let
+$\gamma=\gamma_{I_d}$ and abbreviate $D(P\|Q)=D_{\rm KL}(P\|Q)$ when no
+confusion arises.
+
+\subsection{Smooth finite-Fisher case and strengthened log-Sobolev}
+Assume first that $H$ has a smooth positive density $p_H$ and finite
+relative Fisher information.  Define
+\[
+S=\nabla\log p_H(H)+H,\qquad
+\mathcal F:=I_{\rm F}(P_H\|\gamma)=\E\|S\|^2,\qquad
+D_H=D(P_H\|\gamma).
+\]
+For $0<z<1$, let $D_z=D(P_{H_z}\|\gamma)$ and
+$M(z)=\E\|\E[S\mid H_z]\|^2$.
+
+For a smooth compactly supported test function $f$, integration by parts in
+$H$ and then in $H_z$ gives
+\[
+\E[\nabla\log p_H(H)f(H_z)]
+=-\sqrt z\,\E[\nabla f(H_z)]
+=\sqrt z\,\E[\nabla\log p_{H_z}(H_z)f(H_z)].
+\]
+Gaussian differentiation of the convolution density gives
+\[
+\nabla\log p_{H_z}(H_z)
+=-\frac{H_z-\sqrt z\,\E[H\mid H_z]}{1-z}.
+\]
+It follows that
+\begin{equation}\label{eq:scoreOU}
+\nabla\log p_{H_z}(H_z)+H_z=\sqrt z\,\E[S\mid H_z],
+\qquad I_{\rm F}(P_{H_z}\|\gamma)=zM(z),
+\end{equation}
+and conditional Jensen gives $M(z)\le\mathcal F$.  Along the OU evolution
+$z=e^{-2t}$,
+\[
+\frac{d}{dt}D_{e^{-2t}}=-I_{\rm F}(P_{H_{e^{-2t}}}\|\gamma)
+=-e^{-2t}M(e^{-2t}),
+\qquad \frac{dD_z}{dz}=\frac12M(z).
+\]
+Convexity of relative entropy over the Gaussian transition laws also gives
+\[
+2D_z\le z\E\|H\|^2+d[-z-\log(1-z)]\longrightarrow0
+\qquad(z\downarrow0).
+\]
+Hence
+\begin{equation}\label{eq:Dintegral}
+D_z=\frac12\int_0^zM(x)\,dx.
+\end{equation}
+As $z\uparrow1$, the same coupling gives weak convergence to $H$.  Lower
+semicontinuity yields $D_H\le\liminf_{z\uparrow1}D_z$, while data
+processing through the $\gamma$-preserving OU kernel gives $D_z\le D_H$.
+Thus $D_z\to D_H$.  Since $0\le M(x)\le\mathcal F<\infty$, dominated
+convergence in \eqref{eq:Dintegral} gives
+\[
+2D_H=\int_0^1M(x)\,dx\le\mathcal F,
+\]
+the ordinary Gaussian log-Sobolev inequality.
+
+Now rotate an independent pair $(H,G)$:
+\[
+H_+=\frac{H+G}{\sqrt2},\qquad H_-=\frac{H-G}{\sqrt2},\qquad
+J=I(H_+;H_-).
+\]
+The rotation preserves $\gamma\otimes\gamma$, and both marginals have law
+$P_{H_{1/2}}$.  The divergence chain rule therefore gives
+\begin{equation}\label{eq:rotationidentity}
+D_H=2D_{1/2}+J.
+\end{equation}
+Write $B=\mathcal F/2-D_H$.  Using \eqref{eq:Dintegral} and
+\eqref{eq:rotationidentity},
+\begin{equation}\label{eq:BminusJ}
+B-J=\frac{\mathcal F}2-2(D_H-D_{1/2})
+=\frac{\mathcal F}2-\int_{1/2}^{1}M(x)\,dx\ge0,
+\end{equation}
+because $M(x)\le\mathcal F$ and the interval has length $1/2$.
+
+Differentiating the Gaussian convolution defining $H_+$ gives
+\begin{equation}\label{eq:rotatedscore}
+\nabla\log p_{H_+}(H_+)+H_+
+=H_+-\sqrt2\,\E[G\mid H_+]
+=\E[H_-\mid H_+].
+\end{equation}
+Independence and subgaussianity give
+\[
+\E e^{\langle t,H_-\rangle}
+\le e^{(K+1)\|t\|^2/4}.
+\]
+For almost every $y$, the variational formula for relative entropy, tested
+with $h\mapsto\langle t,h\rangle$, yields
+\[
+\begin{aligned}
+D(P_{H_-\mid H_+=y}\|P_{H_-})
+&\ge\sup_t\left\{\langle t,\E[H_-\mid H_+=y]\rangle
+-\frac{K+1}{4}\|t\|^2\right\}\\
+&=\frac{\|\E[H_-\mid H_+=y]\|^2}{K+1}.
+\end{aligned}
+\]
+Integrating and using \eqref{eq:rotatedscore} identifies the left-hand side
+as $J$ and the numerator as $I_{\rm F}(P_{H_+}\|\gamma)$.  Applying the ordinary
+Gaussian log-Sobolev inequality to $H_+$ now gives
+\begin{equation}\label{eq:halfbound}
+2D_{1/2}\le I_{\rm F}(P_{H_+}\|\gamma)\le(K+1)J.
+\end{equation}
+Equations \eqref{eq:rotationidentity}, \eqref{eq:BminusJ}, and
+\eqref{eq:halfbound} imply
+\[
+D_H=2D_{1/2}+J\le(K+2)J\le(K+2)B
+=(K+2)(\mathcal F/2-D_H).
+\]
+Rearranging proves the strengthened log-Sobolev inequality
+\begin{equation}\label{eq:strengthenedLSI}
+\mathcal F\ge2\left(1+\frac1{K+2}\right)D_H.
+\end{equation}
+
+\subsection{Regularization and integration}
+Let $H$ be any centered $K$-subgaussian vector with $D_H<\infty$.  For
+$t>0$, set
+\[
+H_t=e^{-t}H+\sigma_tG,\qquad \sigma_t^2=1-e^{-2t}.
+\]
+The moment-generating bound gives
+\[
+\log\E e^{\langle v,H_t\rangle}
+\le\frac12(Ke^{-2t}+1-e^{-2t})\|v\|^2
+\le\frac K2\|v\|^2.
+\]
+Thus $H_t$ is centered and $K$-subgaussian.  For each fixed $t>0$, write
+\[
+\frac{H_t}{\sigma_t}=\frac{e^{-t}}{\sigma_t}H+G.
+\]
+After this rescaling, the bounded-density and equicontinuity estimates of
+\cite[Appendix~II-A, Remark~13 and Proposition~16]{GN14} apply literally;
+they are not quoted uniformly as $t\downarrow0$.  Positivity and smoothness
+follow from convolution with the nondegenerate Gaussian heat kernel.  For
+the relative score, Gaussian differentiation gives
+\[
+\nabla\log p_t(H_t)=-\frac1{\sigma_t}\E[G\mid H_t].
+\]
+Consequently,
+\[
+\nabla\log p_t(H_t)+H_t
+=\E[H_t-G/\sigma_t\mid H_t],
+\]
+so conditional Jensen and independence yield the explicit finite bound
+\[
+I_{\rm F}(P_{H_t}\|\gamma)
+\le\E\|H_t-G/\sigma_t\|^2
+=e^{-2t}\E\|H\|^2+\frac{d e^{-4t}}{1-e^{-2t}}<\infty.
+\]
+Applying \eqref{eq:strengthenedLSI} to $H_t$ and using OU entropy
+dissipation for positive times,
+\[
+\frac{d}{dt}D(P_{H_t}\|\gamma)
+=-I_{\rm F}(P_{H_t}\|\gamma)
+\le-2\left(1+\frac1{K+2}\right)D(P_{H_t}\|\gamma).
+\]
+Integrating over $[s,t]\subset(0,\infty)$ gives
+\[
+D(P_{H_t}\|\gamma)
+\le e^{-2(1+1/(K+2))(t-s)}D(P_{H_s}\|\gamma).
+\]
+As $s\downarrow0$, almost-sure coupling and lower semicontinuity give
+$D_H\le\liminf_sD(P_{H_s}\|\gamma)$, while data processing gives
+$D(P_{H_s}\|\gamma)\le D_H$.  Therefore
+$D(P_{H_s}\|\gamma)\to D_H$, and taking $s\downarrow0$ yields
+\[
+D(P_{H_t}\|\gamma)
+\le e^{-2(1+1/(K+2))t}D_H.
+\]
+Substituting $z=e^{-2t}$ proves \eqref{eq:rotationbound} for $0<z<1$.
+At $z=0$, $H_z=G$ and both sides are zero; at $z=1$, it is an equality.
+\proofend
+
+
+
+\end{document}
