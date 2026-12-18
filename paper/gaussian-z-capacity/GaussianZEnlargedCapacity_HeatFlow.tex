@@ -50,7 +50,7 @@
 \textit{To Max Costa, who saw the heart of this problem long before the pieces came together.}
 \end{center}
 \begin{abstract}
-We study the scalar Gaussian $Z$-interference channel with weak interference. We determine the exact capacity region for an explicit, nonempty regime of channel parameters, showing that it coincides with the Gaussian superposition region. To our knowledge, this is the first exact characterization of the entire capacity region in the weak-interference regime. Our converse establishes the optimality of Gaussian inputs at every block length under the standard average power constraints, and hence bounds all Han--Kobayashi rate pairs. The new ingredient is the construction of the reproduction as the rate--distortion minimizer at each auxiliary state; the remaining devices are built from auxiliary-receiver arguments, conditionally independent copies, and rotation ideas.
+We study the scalar Gaussian $Z$-interference channel with weak interference. We determine the exact capacity region for an explicit, nonempty regime of channel parameters, showing that it coincides with the Gaussian superposition region. To our knowledge, this is the first exact characterization of the entire capacity region in the weak-interference regime. Our converse establishes the optimality of Gaussian inputs at every block length under the standard average power constraints, and hence bounds all Han--Kobayashi rate pairs. The new ingredient is the construction of the reproduction as the rate--distortion minimizer at each auxiliary state; the remaining components are built from auxiliary-receiver arguments, conditionally independent copies, and rotation ideas.
 \end{abstract}
 \begin{IEEEkeywords}
 Gaussian interference channel, capacity region, weighted sum-rate, degraded receiver, auxiliary receiver, conditionally independent copy, rate--distortion, Gaussian optimality.
@@ -69,7 +69,8 @@ We address three questions.
  \item For which $(\lambda,a,P_1,P_2)$ does it identify the weighted sum-rate $\max(R_1+\lambda R_2)$?
  \item How do the Sato and Costa endpoint weights compare with existing support and phase-transition results?
 \end{enumerate}
-Given $(a,P_1,P_2)$ and $P_{V,0}\in[0,P_1]$ satisfying \eqref{eq:new-contact}, the map $P_V\mapsto\beta(P_V)$ is strictly decreasing from $[0,P_{V,0}]$ onto $[\beta(P_{V,0}),\beta(0)]$. For each $\lambda\in[\beta(P_{V,0}),\beta(0)]$ it determines the unique $P_V\in[0,P_{V,0}]$ with $\beta(P_V)=\lambda$ (with $P_V=P_{V,0}$ at $\lambda=\beta(P_{V,0})$ and $P_V=0$ at $\lambda=\beta(0)$), and by Lemma \ref{lem:propagation} the contact condition \eqref{eq:new-contact} at that $P_V$ gives Gaussian optimality, and hence the weighted sum-capacity $\max(R_1+\lambda R_2)$, for that tuple. For $\lambda\ge\beta(0)$ the Costa corner together with $R_2\le C(P_2)$ supplies the bound. When $P_{V,0}=P_1$, the Sato corner together with $R_1\le C(P_1)$ also covers $0\le\lambda\le\beta(P_1)$, so every $\lambda\ge0$ is resolved; this answers the second question. Theorem \ref{thm:main} answers the first: if \eqref{eq:new-contact} holds at $P_V=P_1$, then by Lemma \ref{lem:propagation} it holds at every $0\le P_V\le P_1$, so every contact is covered. The proof of Theorem \ref{thm:weighted} uses the contact map and the two corner ray bounds at the selected contact, with $P_{V,0}=P_1$ recovering the full weighted sum-rate. Section \ref{sec:comparison} and Appendix \ref{sec:comparison-proofs} address the third.
+Theorem~\ref{thm:main} answers the first question by giving an explicit parameter regime in which $\CC=\RGS$; Theorem~\ref{thm:weighted} answers the second by characterizing $\max(R_1+\lambda R_2)$ over the corresponding weight range (and for all $\lambda\ge 0$ when the full-region condition holds); Section~\ref{sec:comparison} and Appendix~\ref{sec:comparison-proofs} address the third.
+Given $(a,P_1,P_2)$ and $P_{V,0}\in[0,P_1]$ satisfying \eqref{eq:new-contact}, the map $P_V\mapsto\beta(P_V)$ is strictly decreasing from $[0,P_{V,0}]$ onto $[\beta(P_{V,0}),\beta(0)]$. For each $\lambda\in[\beta(P_{V,0}),\beta(0)]$ it determines the unique $P_V\in[0,P_{V,0}]$ with $\beta(P_V)=\lambda$ (with $P_V=P_{V,0}$ at $\lambda=\beta(P_{V,0})$ and $P_V=0$ at $\lambda=\beta(0)$), and by Lemma \ref{lem:propagation} the contact condition \eqref{eq:new-contact} at that $P_V$ gives Gaussian optimality, and hence the weighted sum-capacity $\max(R_1+\lambda R_2)$, for that tuple. For $\lambda\ge\beta(0)$ the Costa corner together with $R_2\le C(P_2)$ supplies the bound. When $P_{V,0}=P_1$, the Sato corner together with $R_1\le C(P_1)$ also covers $0\le\lambda\le\beta(P_1)$, so every $\lambda\ge0$ is resolved. Moreover, if \eqref{eq:new-contact} holds at $P_V=P_1$, then by Lemma \ref{lem:propagation} it holds at every $0\le P_V\le P_1$, so every contact is covered. The proof of Theorem \ref{thm:weighted} uses the contact map and the two corner ray bounds at the selected contact, with $P_{V,0}=P_1$ recovering the full weighted sum-rate.
 
 The novelty lies in the converse rather than in achievability. We therefore collect the standard achievability facts in one place and devote most of the paper to the block-uniform converse. The key mechanism is a conditionally independent copy of an auxiliary receiver, constructed at every original auxiliary state. The auxiliary receiver itself is chosen as the minimizer of a rate--distortion functional at that state, and the copy is conditionally independent of it given the noisy intermediate output. This copy (or replica) has the exact same reproduction marginal, so a first-receiver candidate built from it lies in the original vector rate--distortion minimization class. A degraded-receiver fresh output and an intermediate chain identity supply two further estimates.
 
@@ -77,7 +78,7 @@ It is worth separating the standard devices from the new step. Both $Q^*$ and $J
 
 Logarithms are natural and rates are in nats. No independence is assumed within a block, and the communication codebooks need not be Gaussian; the Gaussian laws that enter the proof are channel or reference laws. A complete Lean formalization accompanies the paper, and Appendix \ref{sec:formal-map} points to the verification directory, whose README records the declaration-level map. Of course, the paper is self-contained and gives the complete mathematical proof.
 
-The rest of the paper is organized as follows. Subsection \ref{sec:prelim} fixes the operational model and the Gaussian superposition region, and Subsection \ref{sec:main} states the main results. Section \ref{sec:proof} proves the block-uniform converse. Section \ref{sec:implications} compares the endpoint weights with earlier thresholds (Subsection \ref{sec:comparison}), derives the weighted and full-region statements (Subsection \ref{sec:asymptotics}), and gives a convenient sufficient power line (Subsection \ref{sec:simple-line}). Appendix \ref{app:regularity} collects the attainment, integrability and heat-flow regularity arguments, Appendix \ref{sec:comparison-proofs} the corner-weight literature, and Appendix \ref{sec:formal-map} the formal verification.
+The rest of the paper is organized as follows. Subsection \ref{sec:prelim} fixes the operational model and the Gaussian superposition region, and Subsection \ref{sec:main} states the main results. Section \ref{sec:proof} proves the block-uniform converse. Section \ref{sec:implications} compares the endpoint weights with earlier thresholds (Subsection \ref{sec:comparison}), derives the weighted and full-region statements (Subsection \ref{sec:asymptotics}), and gives a convenient sufficient power line (Subsection \ref{sec:simple-line}). Appendix \ref{app:regularity} collects the attainment, integrability and heat-flow regularity arguments, Appendix \ref{sec:comparison-proofs} reviews the corner-weight literature, and Appendix \ref{sec:formal-map} {provides} the formal verification.
 
 \subsection{Preliminaries}\label{sec:prelim}
 \subsubsection{Operational model}
@@ -88,7 +89,7 @@ For each blocklength $n$, sender $i$ uses a finite message set of cardinality $M
 rather than codeword-wise or per-letter constraints. The rates are $\log M_{i,n}/n$. A rate pair is operationally achievable if some such sequence of codes has both average receiver errors tending to zero, and $\CC(a,P_1,P_2)$ denotes the closure of the set of achievable pairs. Independent rate reduction, time sharing and closure are used as operations on actual code sequences \cite{EGK}.
 
 \subsubsection{Gaussian superposition with power control}
-For $0\le P_V\le P_1$, take independent centered Gaussians $U,X_{1P},X_2$ of variances $P_1-P_V,P_V,P_2$, and set $X_1=U+X_{1P}$. Receiver 2 decodes the cloud $U$ jointly with sender 2, not sender 1's private layer. The support point is \cite{Costa85,CN2016}
+For $0\le P_V\le P_1$, take independent centered Gaussians $U,X_{1P},X_2$ of variances $P_1-P_V,P_V,P_2$, and set $X_1=U+X_{1P}$. Receiver 2 decodes the cloud $U$ jointly with sender 2, but not sender 1's private layer. The support point is \cite{Costa85,CN2016}
 \begin{equation}
  \begin{split}
   R_1(P_V)&=\frac12\log(1+P_V)+\frac12\log\!\left(1+\frac{a^2(P_1-P_V)}{1+P_2+a^2P_V}\right),\\
@@ -110,7 +111,7 @@ Thus $\beta(P_V)$ is the exact supporting weight of the curve at the contact poi
  \RGS=\conv\Bigl(\{(0,0),\,(0,C(P_2)),\,(C(P_1),0)\}\cup\Gamma\Bigr).
  \label{eq:RGS}
 \end{equation}
-Since $\Gamma$ is compact, $\RGS$ is compact and convex. It is also nonnegative and downward closed in $\R_+^2$: let $p=(p_1,p_2)\in\RGS$. Then $p_1\le C(P_1)$ and $p_2\le C(P_2)$, so $(p_1,0)$ and $(0,p_2)$ lie on the segments joining $(0,0)$ to $(C(P_1),0)$ and to $(0,C(P_2))$, which are in $\RGS$. Hence the rectangle $[0,p_1]\times[0,p_2]=\conv\{(0,0),(p_1,0),(0,p_2),p\}$ lies in $\RGS$. Its achievability by Gaussian superposition and time sharing is standard (the two axis corners are obtained from the Costa and Sato points by independent rate reduction). Note that this is only the pure-superposition part of the Gaussian-signaling region: with variable power control the latter is larger, and Costa--Gohari--Nair--Ng \cite{CostaGohariNairNg2023} prove that the Han--Kobayashi region evaluated at Gaussian inputs coincides with the noiseberg region. Basic point-to-point Fano/AWGN bounds give $R_1\le C(P_1)$ and $R_2\le C(P_2)$.
+Since $\Gamma$ is compact, $\RGS$ is compact and convex. It is also nonnegative and downward closed in $\R_+^2$. Indeed, let $p=(p_1,p_2)\in\RGS$. Then $p_1\le C(P_1)$ and $p_2\le C(P_2)$, so $(p_1,0)$ and $(0,p_2)$ lie on the segments joining $(0,0)$ to $(C(P_1),0)$ and to $(0,C(P_2))$, which are in $\RGS$. Hence the rectangle $[0,p_1]\times[0,p_2]=\conv\{(0,0),(p_1,0),(0,p_2),p\}$ lies in $\RGS$. Its achievability by Gaussian superposition and time sharing is standard (the two axis corners are obtained from the Costa and Sato points by independent rate reduction). Note that this is only the pure-superposition part of the Gaussian-signaling region: with variable power control the latter is larger, and Costa--Gohari--Nair--Ng \cite{CostaGohariNairNg2023} prove that the Han--Kobayashi region evaluated at Gaussian inputs coincides with the noiseberg region. Basic point-to-point Fano/AWGN bounds give $R_1\le C(P_1)$ and $R_2\le C(P_2)$.
 
 Below, the ``degraded receiver'' is the second receiver in Costa's equivalent degraded channel. The Gaussian reference laws used in the entropy comparisons are never assigned to the selected finite codebooks.
 
@@ -130,7 +131,7 @@ The weights $\theta$ and $\beta$ are reciprocal, and $\theta$ and $\delta$ are c
 \end{equation}
 % The first inequality is needed separately in the proof, since it makes the normalized width proxy $K=\sqrt{Q/A}$ at least one; it cannot be inferred from the feasibility of a positive width alone.
 
-By Lemma \ref{lem:propagation}, the condition holds at every $0\le P_V\le P_1$ whenever it holds at $P_V=P_1$. Under this single Sato-endpoint hypothesis, the block proof supplies all contact duals, not just a scalar feasibility check.
+By Lemma \ref{lem:propagation}, the condition holds at every $0\le P_V\le P_1$ whenever it holds at $P_V=P_1$. Under this single Sato-endpoint hypothesis, the block proof supplies all contact duals.
 
 \begin{theorem}[Full-region and weighted characterization]\label{thm:main}
 Fix $0<a<1$ and $P_1,P_2>0$. If \eqref{eq:new-contact} holds at $P_V=P_1$, then
@@ -261,7 +262,7 @@ At a contact $P_V$, write $A=1+P_V$ and $w=A+N+P_2'$, so the first, intermediate
  2\lambda_2=\frac1{P_1+a^{-2}+P_2'}+\frac{\beta-1}{w}.
  \label{eq:prices}
 \end{equation}
-Here $\lambda_1,\lambda_2$ are the power prices of \eqref{eq:prices}; note that $\lambda_2$ prices $\E\|X_2'\|^2$ and not the power of the original second input. 
+ Here $\lambda_1,\lambda_2$ are the power prices of \eqref{eq:priceddual}; note that $\lambda_2$ prices $\E\|X_2'\|^2$ and not the power of the original second input. 
 
 For an arbitrary standard-Borel auxiliary $U$ and finite-second-moment inputs, put
 \begin{align*}
@@ -270,9 +271,10 @@ For an arbitrary standard-Borel auxiliary $U$ and finite-second-moment inputs, p
  ={}&I(X_1^d;Y_1^d\mid U)+I(U;(Y_2')^d)+\beta I((X_2')^d;(Y_2')^d\mid U),
 \end{align*}
 where $\gamma_{cI}$ is the centered Gaussian law of covariance $cI$ and $\gamma_{m,cI}$ the Gaussian law of the same covariance with mean $m$. Define the priced objective, which is the functional being maximized in the converse, by
-\[
+\begin{equation}
+\label{eq:priceddual}
  \Phi_d:=\Lambda_d-\lambda_1\E\|X_1^d\|^2-\lambda_2\E\|(X_2')^d\|^2.
-\]
+\end{equation}
 Its physical Gaussian contact value per letter, denoted $\Phi_G(P_V)$, is
 \[
  \Phi_G(P_V)=R_1(P_V)+\beta R_2(P_V)-\lambda_1P_1-\lambda_2P_2'.
@@ -330,14 +332,14 @@ The first two parenthesized coefficients in the display above vanish by \eqref{e
 \end{proof}
 
 \begin{remark}[On the priced deficit]
-The first line of \eqref{eq:priced-deficit} is a single divergence and hence nonnegative, so the block bound is equivalent to the sign of the bracketed sum, which is \eqref{eq:local-goal} written out with covariance $w$ at the degraded output and $A+N$ at the intermediate one. This is the only place where the power prices enter: from here on the proof concerns one auxiliary state and one comparison of conditional laws at that state. Note that the cancellation above is a trace identity, not a coordinate-independence claim.
+The first line of \eqref{eq:priced-deficit} is the negative of a divergence and hence non-positive, so the block bound is implied once the bracketed sum is nonnegative, which is \eqref{eq:local-goal} written out with covariance $w$ at the degraded output and $A+N$ at the intermediate one. This is the only place where the power prices enter: from here on the proof concerns one auxiliary state and one comparison of conditional laws at that state.
 \end{remark}
 
 \subsection{A reproduction and a replica at every state}\label{sec:proof-replica}
 \subsubsection{The vector rate--distortion reproduction}
 Fix regular conditional kernels and work at an auxiliary state in their full-measure set on which the required conditional second moments and channel descriptions hold. Such a set exists because the alphabets are standard Borel, the conditional second moments are finite $P_U$-almost surely by the unconditional moment bounds, and the Gaussian channel law makes each $P_{Y_1^d\mid U=u}$, hence each $P_{Y_{1c}^d\mid U=u}$, a Gaussian convolution with a smooth positive density and finite entropy. All statewise conclusions below carry this almost-sure qualification. Fix such a state and center the output at $m_u$. Write $Y_{1c}^d=Y_1^d-m_u$ and fix $\ell>0$, which we call the width of the rate--distortion problem.
 \begin{lemma}[Gaussian backward reproduction]\label{lem:backward-gibbs}
-Let $\mu=P_{Y_{1c}^d}$ be the centered law at the selected auxiliary state, with finite second moment, and let $\ell>0$.  Choose a joint minimizer $(Y_{1c}^d,Q^*)$ of
+Let $\mu=P_{Y_{1c}^d}$ be the centered law at the fixed auxiliary state, with finite second moment, and let $\ell>0$.  Choose a joint minimizer $(Y_{1c}^d,Q^*)$ of
 \begin{equation}
  I(Y_{1c}^d;Q^*)+\frac{\E\|Y_{1c}^d-Q^*\|^2}{2\ell}
  \label{eq:rdobjective}
@@ -357,7 +359,7 @@ for $\mu$-almost every $y$, and, for $\nu$-almost every $q$,
 \end{lemma}
 
 \begin{remark}[On Lemma~\ref{lem:backward-gibbs}]
-The optimizer exists, with the stated moments, by Appendix~\ref{app:regularity}.  The law $\mu=P_{Y_{1c}^d}$ is a Gaussian convolution and hence has a smooth positive density, whereas no regularity is assumed of the reproduction marginal $\nu$: it may be atomic or singular.  Accordingly, \eqref{eq:gibbs} is a Radon--Nikodym statement about the actual conditional law $P_{Q^*\mid Y_{1c}^d}$ rather than a density formula for $\nu$, and no Gaussian law is assigned to the output.  The Gaussian smoothing enters only through the channel and the rate--distortion kernel.  The first identity in \eqref{eq:subgaussian} says the reproduction is a conditional mean, which on averaging will be seen to yield $\E Q^*=\E Y_{1c}^d=0$; the second says $Y_{1c}^d-q$ is directionally $\ell$-subgaussian given $Q^*=q$, a constant normalized to $\ell/A$ in the component-rotation part below.  Finally, $Q^*$ is generated from $Y_{1c}^d$ independently of the added noise and of the second input, so one reproduction serves all three receiver comparisons.
+The optimizer exists, with the stated moments, by Appendix~\ref{app:regularity}.  The law $\mu=P_{Y_{1c}^d}$ is a Gaussian convolution and hence has a smooth positive density, whereas no regularity is assumed of the reproduction marginal $\nu$: it may be atomic or singular.  Accordingly, \eqref{eq:gibbs} is a Radon--Nikodym statement about the conditional law $P_{Q^*\mid Y_{1c}^d}$ rather than a density formula for $\nu$, and no Gaussian law is assigned to the output.  The Gaussian smoothing enters only through the channel and the rate--distortion kernel.  The first identity in \eqref{eq:subgaussian} says the reproduction is a conditional mean, which on averaging will be seen to yield $\E Q^*=\E Y_{1c}^d=0$; the second says $Y_{1c}^d-q$ is directionally $\ell$-subgaussian given $Q^*=q$, a constant normalized to $\ell/A$ in the component-rotation part below.  Finally, $Q^*$ is generated from $Y_{1c}^d$ independently of the added noise and of the second input, so one reproduction serves all three receiver comparisons.
 \end{remark}
 
 \begin{proof}[Proof of Lemma~\ref{lem:backward-gibbs}]
@@ -400,7 +402,7 @@ law, therefore yields
 The expectations are finite by the displayed logarithmic and second-moment
 bounds.
 
-To identify the minimizing kernel $P_{Q^*\mid Y_{1c}^d}$, fix the actual
+To identify the minimizing kernel $P_{Q^*\mid Y_{1c}^d}$, fix the
 reproduction (second) marginal $\nu$ of a minimizer $P$ and compare $P$ with $J_\nu$ against the common
 reference $\mu\otimes\nu$.  For any joint law $(Y,Q_0)$ with first marginal $\mu$,
 \[
@@ -418,8 +420,8 @@ $J_\nu$, so $D(P\|J_\nu)=0$ and $P=J_\nu$.  This proves \eqref{eq:gibbs}.
 Now global optimality and $\mathcal J_\ell(\xi)=\mathcal F_\ell(J_\xi)
 +D(\eta_\xi\|\xi)$ give
 $\mathcal J_\ell(\nu)\le\mathcal J_\ell(\xi)$ for every $\xi$ under
-consideration.  To exploit this without support-restricted differentiation,
-fix $j\in\R^d$, define
+consideration.  
+Fix $j\in\R^d$, define
 \[
  r_j(y)=\frac{\phi_{\ell I_d}(y-j)}{c_\nu(y)},\qquad
  \nu_\varepsilon=(1-\varepsilon)\nu+\varepsilon\delta_j,
@@ -445,20 +447,19 @@ therefore gives
  \E[r_j(Y_{1c}^d)+1]\le2,\qquad\text{i.e.}\qquad
  \E\frac{\phi_{\ell I_d}(Y_{1c}^d-j)}{c_\nu(Y_{1c}^d)}\le1.
 \]
-The one-sided atom variation therefore needs no differentiation under the
-integral.
+
 
 For the conditional statement, Bayes' rule applied to
-\eqref{eq:gibbs} gives the real backward kernel
+\eqref{eq:gibbs} gives the backward kernel
 \[
  \frac{dP_{Y_{1c}^d\mid Q^*=q}(y)}
  {dP_{Y_{1c}^d}(y)}
  =\frac{\phi_{\ell I_d}(y-q)}{c_\nu(y)}
  \qquad\text{for $\nu$-a.e.~$q$}.
 \]
-On this almost-everywhere kernel, the left side of the test-action bound
+On this almost-everywhere kernel, the left side of the atom-variation bound
 above is precisely the unconditional expectation of the score at $j$.
-Taking the test action
+Setting
 $j=q+\ell s$ and using
 \[
  \frac{\phi_{\ell I_d}(y-q-\ell s)}{\phi_{\ell I_d}(y-q)}
@@ -534,11 +535,11 @@ and
  I(Q^*;Y_{1c}^d)\le I(J;Q^*,Z)+\frac{t\,\E\|J-Q^*\|^2}{\ell}.
  \label{eq:first-receiver}
 \end{equation}
-No sign is assigned to $t$.  If $\E\|J-Q^*\|^2=0$, then $J=Q^*$ almost surely and $I(Q^*;Y_{1c}^d)\le I(J;Q^*,Z)$.
+Note that $t\in \mathbb{R}$ is arbitrary.  If $\E\|J-Q^*\|^2=0$, then $J=Q^*$ almost surely and $I(Q^*;Y_{1c}^d)\le I(J;Q^*,Z)$.
 \end{lemma}
 
 \begin{proof}
-Integrability follows from the attained reproduction and output second moments with Cauchy--Schwarz.  Since $T-Q^*=Z+G_N^d$, expanding $\E\|T-J\|^2=\E\|T-Q^*\|^2$ gives $\E\|J-Q^*\|^2-2\E\langle Z+G_N^d,J-Q^*\rangle=0$, which is \eqref{eq:orthogonality}; with the definition of $t$ it gives \eqref{eq:residual-correlation}.  The pair $(Y,J)$ has the required source marginal, and $P_J=\nu$ supplies a finite reproduction second moment, so it is a competitor in \eqref{eq:rdobjective}; expanding $Y-J=Z-(J-Q^*)$ gives \eqref{eq:distortion-sign}.  As $(Y,J)$ is a deterministic processing of $((Q^*,Z),J)$, data processing gives $I(Y;J)\le I(J;Q^*,Z)$, including finiteness of the left side; optimality of the original reproduction in \eqref{eq:rdobjective} then gives
+Integrability follows from the attained reproduction and output second moments with Cauchy--Schwarz.  Since $T-Q^*=Z+G_N^d$, expanding $\E\|T-J\|^2=\E\|T-Q^*\|^2$ gives $\E\|J-Q^*\|^2-2\E\langle Z+G_N^d,J-Q^*\rangle=0$, which is \eqref{eq:orthogonality}; with the definition of $t$ it gives \eqref{eq:residual-correlation}.  The pair $(Y,J)$ has the required source marginal, and $P_J=\nu$ has a finite reproduction second moment, so it is a competitor in \eqref{eq:rdobjective}; expanding $Y-J=Z-(J-Q^*)$ gives \eqref{eq:distortion-sign}.  As $(Y,J)$ is a deterministic processing of $((Q^*,Z),J)$, data processing gives $I(Y;J)\le I(J;Q^*,Z)$, including finiteness of the left side; optimality of the original reproduction in \eqref{eq:rdobjective} then gives
 \[
  \begin{aligned}
  I(Q^*;Y)+\frac{\E\|Z\|^2}{2\ell}
@@ -678,7 +679,7 @@ the second identity being the tower property together with \eqref{eq:residual-co
 \]
 Dividing by $2\ell\E\|J-Q^*\|^2>0$ proves the first bound.
 
-For the noise put $m_G(q,z,j)=\E[G_N^d\mid Q^*=q,Z=z,J=j]$; here the reference is the actual law $\gamma_{NI_d}$ of $G_N^d\mid(Q^*,Z)$, not a covariance surrogate. The same argument, now conditioning on $(Q^*,Z,J)$, gives $\E\|m_G(Q^*,Z,J)\|^2\le 2N I(J;G_N^d\mid Q^*,Z)$ and, by the tower property and Cauchy--Schwarz,
+For the noise put $m_G(q,z,j)=\E[G_N^d\mid Q^*=q,Z=z,J=j]$; here the reference is the law $\gamma_{NI_d}$ of $G_N^d\mid(Q^*,Z)$, not a covariance surrogate. The same argument, now conditioning on $(Q^*,Z,J)$, gives $\E\|m_G(Q^*,Z,J)\|^2\le 2N I(J;G_N^d\mid Q^*,Z)$ and, by the tower property and Cauchy--Schwarz,
 \[
  \bigl(\E\|J-Q^*\|^2t\bigr)^2
  \le \E\|J-Q^*\|^2\,\E\|m_G(Q^*,Z,J)\|^2
@@ -763,7 +764,7 @@ So \eqref{eq:width-conclusion} holds for every $\E\|J-Q^*\|^2\ge0$.
 \end{proof}
 
 \begin{remark}[Origin of the constraint on $\ell$]
-The bound is uniform in $t$ because the square is completed at $t=t_\star$: no restriction on the replica's correlation is needed and the sign test is scalar.  Multiplying the intermediate chain by $\beta$ first would instead give the lower bound $\frac{\beta}{2}\E\|J-Q^*\|^2\mathfrak B(t)$, a different display, which is not what is used.
+The bound is uniform in $t$ because the square is completed at $t=t_\star$: no restriction on the replica's correlation is needed and the sign test is scalar.  
 
 The condition $f(\ell)\le0$ is not an extra hypothesis on the channel.  Let $\ell_*=\sqrt{AQ}>0$.  The definitions of $\theta,\delta,w,Q$ give $Nw\theta/\delta=AQ$, hence $f(\ell_*)=\ell_*(8\ell_*+4N\delta-w)$, and expansion gives
 \[
@@ -914,7 +915,7 @@ Take the optimized width $\ell=\ell_*:=\sqrt{AQ}$ and put $K:=\ell_*/A=\sqrt{Q/A
 \[
  \frac{Y_{1c}^d-q}{\sqrt A}
 \]
-is directionally $K$-subgaussian. That the Gaussian-reference divergences below are finite is not inferred from subgaussianity: it is the Gaussian smoothing of the actual output that gives it, and the reassembly records it as (R1).
+is directionally $K$-subgaussian. That the Gaussian-reference divergences below are finite is not inferred from subgaussianity: it is the Gaussian smoothing of the output that gives it, and the reassembly records it as (R1).
 
 Because $y\mapsto(y-q)/\sqrt A$ is an invertible affine map and KL divergence is invariant under affine maps,
 \[
@@ -1013,7 +1014,7 @@ residuals are positive.
 \subsection{Reassembly and conclusion}\label{sec:proof-reassembly}
 
 \begin{proposition}[Statewise sign and block bound]\label{prop:reassembly}
-Let $0<a<1$ and let $P_V\in[0,P_1]$ satisfy \eqref{eq:new-contact}, with $\beta=\beta(P_V)$.  Then \eqref{eq:local-goal} holds at $\nu$-almost every auxiliary state.  Consequently every admissible trial satisfies $\Phi_d\le d\,\Phi_G(P_V)$, with equality for the scalar Gaussian contact trial, and
+Let $0<a<1$ and let $P_V\in[0,P_1]$ satisfy \eqref{eq:new-contact}, with $\beta=\beta(P_V)$.  Then \eqref{eq:local-goal} holds at almost every auxiliary state $u$.  Consequently every admissible trial satisfies $\Phi_d\le d\,\Phi_G(P_V)$, with equality for the scalar Gaussian contact trial, and
 \[
  \sup_{\mathrm{admissible\ trials}}\Phi_d
  =d\,\Phi_G(P_V)
@@ -1032,8 +1033,7 @@ Independence of the fresh variables yields the data-processing bounds
  I(Q^*;L)\le I(Q^*;Y,G_N^d,X_2')=I(Q^*;Y)<\infty.
 \]
 Conditional posterior centering and freshness give
-$\E[W\mid Q^*]=Q^*$ for $W\in\{Y,T,L\}$.  No pointwise density or smoothness
-of $\nu$ is needed.
+$\E[W\mid Q^*]=Q^*$ for $W\in\{Y,T,L\}$.  
 
 \proofstep{From the two disintegrations to one averaged identity.}
 Let $W$ be one of these outputs, with Gaussian reference variance $v>0$,
@@ -1045,7 +1045,7 @@ KL against $\nu\otimes\gamma_{0,vI_d}$ give
 \tag{R1}
 \]
 The right side is finite by the attained and data-processed information
-bounds and by Gaussian smoothing of the actual output.  Consequently the
+bounds and by Gaussian smoothing of the output.  Consequently the
 component KLs are finite for $\nu$-almost every $q$ and integrable.
 On this common full-measure set, their conditional means are $q$.
 The Gaussian log-likelihood ratio of $\gamma_{q,vI_d}$ to
@@ -1123,9 +1123,6 @@ KLs.
 Lemma~\ref{lem:deficit} now expresses the full block deficit as the negative of this integrated residual plus the nonnegative unconditional KL, which gives $\Phi_d\le d\,\Phi_G(P_V)$ for centered trials.  Global centering preserves the entropies and the auxiliary independence and only lowers the two power charges, so the same conclusion holds for every admissible trial.  Independent repetition of the scalar physical Gaussian contact trial supplies the reverse bound and additivity, and hence the equality in the statement.
 \end{proof}
 
-\begin{remark}[Scope of the conclusion]
-This establishes statewise and arbitrary-block Gaussian optimality under the stated contact condition. Notably, no step above requires a density or a Gaussian law for the selected codebook, independence across coordinates within a block, or a measurable selection of a rate--distortion minimizer across states. Section~\ref{sec:asymptotics} turns this block bound into the weighted and full region statements.
-\end{remark}
 
 \section{Implications to the Capacity Region}\label{sec:implications}
 
@@ -1145,8 +1142,7 @@ In particular,
  \qquad 1\le\beta_{\mathrm S}\le\beta_{\mathrm C}.
  \label{eq:beta-ratio}
 \end{equation}
-The ordering follows since $\beta'(P_V)<0$. For the sum-rate weight $\lambda=1$, \eqref{eq:weighted-all-beta} recovers the Sato corner because $\beta_{\mathrm S}\ge1$. The present theorem adds all intermediate contacts, not just this familiar corner.
-
+The ordering follows since $\beta'(P_V)<0$. For the sum-rate weight $\lambda=1$, \eqref{eq:weighted-all-beta} recovers the Sato corner because $\beta_{\mathrm S}\ge1$. The present theorem adds all intermediate contacts.
 In the normalized degraded notation of Costa--Nair--Ng, the first expression in their phase-transition value is exactly $\beta_{\mathrm S}$ in \eqref{eq:betas}. Their full value is \cite{CostaNg2017,CostaNairNg2024}
 \[
  \min\!\left\{
@@ -1156,11 +1152,11 @@ where $\beta^*$ is the positive solution of an additional scalar stationarity eq
 
 A related but different scalar is the classical Sato--Kramer outer-curve tangent weight
 \begin{equation}
- \beta_0=\frac{1+a^2P_1}{a^2(1+P_1)}.
+ \beta_K=\frac{1+a^2P_1}{a^2(1+P_1)}.
  \label{eq:classical-sato-tangent}
 \end{equation}
 This is the Sato--Kramer outer-curve tangent \cite{Sato78,Kramer04,PW2015}.
-Indeed $\beta_{\mathrm S}=\beta_0(1+(1-a^2)/P_2)$. Where the condition \eqref{eq:new-contact} holds, the exact Sato contact extends this particular classical sufficient ray from $\beta_0$ to $\beta_{\mathrm S}$. While the classical tangent alone leaves the interval $(\beta_0,\beta_{\mathrm S})$ open, Gohari--Nair--Zhao \cite{GohariNairZhao2024} give an outer bound for this channel at every weight $\lambda\ge1$, which covers the Sato corner and the whole range up to the Costa endpoint. Evaluating that bound at the Sato corner gives a slope strictly better than the classical Kramer--Sato tangent, and the separation is exhibited numerically there \cite{GohariNairZhaoPrep}.
+Indeed $\beta_{\mathrm S}=\beta_K(1+(1-a^2)/P_2)$. Where the condition \eqref{eq:new-contact} holds, the exact Sato contact extends this particular classical sufficient ray from $\beta_K$ to $\beta_{\mathrm S}$. While the classical tangent alone leaves the interval $(\beta_K,\beta_{\mathrm S})$ open, Gohari--Nair--Zhao \cite{GohariNairZhao2024} give an outer bound for this channel at every weight $\lambda\ge1$, which covers the Sato corner and the whole range up to the Costa endpoint. Evaluating that bound at the Sato corner gives a slope strictly better than the classical Kramer--Sato tangent, and the separation is exhibited numerically there \cite{GohariNairZhaoPrep}.
 
 \subsubsection{Costa's endpoint and earlier thresholds}
 The Costa endpoint weight has a separate meaning for the achievable region, for outer bounds, and for the capacity region. The quantity $\beta_{\mathrm C}=\beta(0)$ in \eqref{eq:betas} is the exact normalized contact weight at $P_V=0$; under \eqref{eq:new-contact} at $P_V=0$ it is the capacity-region weight. We recall the other two meanings.
@@ -1305,7 +1301,7 @@ positive-variance Gaussian smoothing, Gaussian maximum entropy gives $h(Y)<\inft
 \[
  D(P_Y\|\gamma_{m,vI_d})=-h(Y)+\frac d2\log(2\pi v)+\frac{\E\|Y-m\|^2}{2v}.
 \]
-This yields finite divergence for every smoothed output and for all actual conditional means (a.e.). The relative-entropy chain identity then bounds conditional divergences by the corresponding MI and an output KL. Those facts carry through the actual standard-Borel regular conditional kernels without constraining arbitrary RCD representatives pointwise. They also handle singular or atomic reproduction marginals via ordinary KL notations, not density-only arguments.
+This yields finite divergence for every smoothed output and for all conditional means (a.e.). The relative-entropy chain identity then bounds conditional divergences by the corresponding MI and an output KL. Those facts carry through the standard-Borel regular conditional kernels without constraining arbitrary RCD representatives pointwise. They also handle singular or atomic reproduction marginals via ordinary KL notations, not density-only arguments.
 
 The scalar-support feasibility $Q\ge A$ and the margin of \eqref{eq:new-contact}
 are sufficient conditions, not new regularity hypotheses. Since all positive-variance inputs are covered, the arbitrary-d block dual includes zero-dimensional/zero-noise endpoint cases by direct algebraic endpoint checks. Finite information guards are never treated as $\infty-\infty$.
