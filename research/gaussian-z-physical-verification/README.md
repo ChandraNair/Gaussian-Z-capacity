@@ -199,6 +199,92 @@ Hypercontractivity/ITARegressions: norm_mean_sq_le_two_mul_klReal,
     residual_regression, noise_regression, regression_bounds.
 ```
 
+## Primed enlargement: arbitrary-width operational proof
+
+The current package contains **393 Lean source modules**: 389 under
+`GaussianZ/` and the four root aggregates. The historical 332-source core
+audit above is unchanged; the current tree also includes the 38
+`GaussianZ/Hypercontractivity/` modules and the 23 primed-integration modules.
+Every primed module uses only the standard foundational axioms, with no
+`sorry`, `admit`, custom axiom, old width-polynomial gate, or old contact-margin
+premise in the completed chain.
+
+The declaration map for the primed additions is:
+
+```
+(4′), propagation and old-condition comparison:
+    EnlargedPowerCondition:
+        complete_implies_primed_strict, complete_implies_primed,
+        primed_propagate, primed_propagate_privatePower;
+Lemma 13′ (26′), (27′) and the joint estimate (24′):
+    RefinedReceiver:
+        refined_receiver_comparison_actual, replica_joint_eighth;
+    RefinedComponentKL:
+        replica_jointKL_ne_top_of_actual_data,
+        replica_jointKL_ne_top_of_original_gaussian_noise,
+        refined_receiver_comparison_actual_of_original_gaussian_noise;
+Lemma 15′ (32′) and the gate (H):
+    EnlargedRotationPrime:
+        component_rotation_arbitrary_width,
+        reproduction_rotation_arbitrary_width,
+        theta_DY_sub_DT_ge_s_DT;
+Proposition 16′, (R5), (R6), Case 1 and Case 2:
+    EnlargedJointBracket: replica_neg_discriminant,
+        replicaB_nonneg_iff_r6_nonneg, r4Residual_nonneg_of_H_of_r6;
+    EnlargedCaseOne: case1_scalar_test;
+    EnlargedCaseTwo: case2_scalar_test;
+    EnlargedJointAssembly: localComparison_of_disintegrations;
+    RefinedScalarCertificate:
+        ScalarCertificate.ofPrimedPowerCondition;
+Actual arbitrary-width statewise comparison:
+    RefinedReplicaAssembly:
+        statewiseReplicaCertificate_of_gibbs_actual,
+        exists_statewiseReplicaCertificate_actual;
+    RefinedActualComparison:
+        localComparison_of_actual_outputs, universalActualLocalComparison;
+Centered-trial optimality and raw finite-code dual:
+    RefinedOptimality:
+        gaussianOptimality_of_actualLocalComparison,
+        universal_trialUpper_of_actualLocalComparison;
+    RefinedCompleteIntegration:
+        gaussianOptimality_actual,
+        rawPricedContactDual_of_satoPrimed_actual;
+Theorems 1′ and 2′, including the physical power line (6′):
+    RefinedOperational:
+        operational_full_region_of_sato_primed,
+        operational_full_region_of_primedPowerLine,
+        operational_weightedSupport_of_primedContact;
+    RefinedCompleteIntegration:
+        operational_full_region_of_sato_primed_actual,
+        operational_full_region_of_primedPowerLine_actual,
+        operational_eq_GSRegion_of_sato_primed_actual,
+        operational_physical_region_of_sato_primed_actual,
+        operational_weightedSupport_of_primedContact_actual,
+        operational_weightedSupport_of_sato_primed_actual;
+Strict physical non-vacuity:
+    RefinedStrictPhysicalWitness:
+        rationalWitness_sato_primedContact,
+        rationalWitness_not_sato_enlargedContact,
+        manuscriptWitness_primed_not_old;
+    RefinedCompleteIntegration:
+        operational_full_region_strict_enlargement_witness_actual.
+```
+
+The exact local entropy/divergence equivalence (9) ↔ (9′) is in
+`EnlargedEntropyEquivalence`, and the endpoint and numerical certificates are
+in `EnlargedNumericalAudit`. The complete public operational composition can
+be elaborated from the repository root with
+
+```sh
+LEAN_PATH="$PWD:$LEAN_PATH" lean \
+  -o GaussianZ/RefinedCompleteIntegration.olean \
+  GaussianZ/RefinedCompleteIntegration.lean
+```
+
+The strict instance `operational_full_region_strict_enlargement_witness_actual`
+has no analytic premise: it proves the operational full-region equality at a
+channel that also fails the actual old complete contact condition.
+
 ## Literature comparisons and the Gaussian ratio remark
 
 The endpoint-weight comparisons of Section 3.1 and Appendix B are formalised in

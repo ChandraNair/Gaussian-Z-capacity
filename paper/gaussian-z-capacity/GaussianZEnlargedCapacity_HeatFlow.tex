@@ -133,6 +133,13 @@ The weights $\theta$ and $\beta$ are reciprocal, and $\theta$ and $\delta$ are c
 
 By Lemma \ref{lem:propagation}, the condition holds at every $0\le P_V\le P_1$ whenever it holds at $P_V=P_1$. Under this single Sato-endpoint hypothesis, the block proof supplies all contact duals.
 
+A weaker sufficient condition. We shall also prove the same conclusions under
+\[
+ Q\ge \min\{28A+5N,54A+3N\}.
+ \tag{4$'$}\label{eq:primed-contact}
+\]
+In (R4) we shall use part of the first bracket to bound the sum of the two brackets. This allows a different choice of $\ell$ in the rate--distortion minimization.
+
 \begin{theorem}[Full-region and weighted characterization]\label{thm:main}
 Fix $0<a<1$ and $P_1,P_2>0$. If \eqref{eq:new-contact} holds at $P_V=P_1$, then
 \begin{equation}
@@ -144,6 +151,15 @@ Consequently, for every $\lambda\ge0$, $\max_{\CC}(R_1+\lambda R_2)$ has the exp
  6+56a^2+62a^2P_1\le P_2.
  \label{eq:simple-line-pre}
 \end{equation}
+\end{theorem}
+
+\begin{theorem}[Full region under \eqref{eq:primed-contact}]\label{thm:main-primed}
+Fix $0<a<1$ and $P_1,P_2>0$. If
+\[
+ P_2\ge \min\{5+23a^2+28a^2P_1,\;3+51a^2+54a^2P_1\},
+ \tag{6$'$}\label{eq:primed-simple-line}
+\]
+then $\CC(a,P_1,P_2)=\RGS$ and \eqref{eq:weighted-all-beta} holds for every $\lambda\ge0$.
 \end{theorem}
 
 \begin{theorem}[Weighted sum-rate]\label{thm:weighted}
@@ -179,6 +195,11 @@ where, in the middle case, $P_V\in[0,P_1]$ is uniquely determined by $\beta(P_V)
 \[
  C(P_1)+R_2^{\mathrm S}. 
 \]
+\end{theorem}
+
+
+\begin{theorem}[Weighted sum-rate under \eqref{eq:primed-contact}]\label{thm:weighted-primed}
+If \eqref{eq:primed-contact} holds at $P_V=P_{V,0}\in[0,P_1]$, then the weighted sum-capacity formula in Theorem \ref{thm:weighted} holds for every $\lambda\ge\beta(P_{V,0})$, with the same choice of $P_V$ in \eqref{eq:inverse-contact}.
 \end{theorem}
 
 For $\lambda=1$, \eqref{eq:weighted-all-beta} recovers the known scalar $Z$-channel sum-rate \cite{ShangKramerChen2009}.
@@ -218,6 +239,21 @@ Consequently,
 Set $K=\sqrt{Q/A}\ge1$. This yields $K^2-8K+5>0$.
 Solving this and using $K \geq 1$ forces $K > 4 + \sqrt{11} > \sqrt{53}$.
 \end{proof}
+
+
+\begin{remark}[Propagation and comparison of \eqref{eq:new-contact} and \eqref{eq:primed-contact}]
+Both $28A+5N$ and $54A+3N$ increase with $A=1+P_V$. Thus \eqref{eq:primed-contact} at $P_{V,0}$ implies \eqref{eq:primed-contact} for every $0\le P_V\le P_{V,0}$.
+
+Suppose \eqref{eq:new-contact} holds. By Lemma \ref{lem:q53}, $Q>53A$. If $N\le A$, this gives $Q>28A+5N$. If $N>A$, the inequality $N\theta<A$ used in the same lemma gives
+\[
+ Q>8\sqrt{AQ}-5A+3N.
+\]
+Substituting $Q>53A$ on the right gives $Q>(8\sqrt{53}-2)A>56A$. Substituting this bound once more gives
+\[
+ Q>(8\sqrt{56}-5)A+3N>54A+3N.
+\]
+Thus \eqref{eq:new-contact} implies \eqref{eq:primed-contact} with strict inequality. An example in Subsection \ref{sec:simple-line} shows that the converse fails.
+\end{remark}
 
 The remainder of this section establishes a single comparison. By Lemma~\ref{lem:deficit}, the priced deficit of an arbitrary trial equals, up to a manifestly nonnegative term, the integral of a signed sum of three conditional divergences. The block bound therefore follows once this sum has the right sign at every auxiliary state, that is, once
 \begin{equation}
@@ -583,7 +619,11 @@ and the information chain rule gives
  I(Q^*;Y^\#\mid J)
  =I(Q^*;Y^\#)+I(Q^*;J\mid Y^\#)-I(Q^*;J).
 \]
-Since $I(Q^*;Y^\#)=I(Q^*;L)$, substituting the two expressions for the common expectation into $I(Q^*;L)-\E_{Q^*}D(P_{L\mid Q^*}\|\gamma_{Q^*,wI_d})$ gives
+Since $I(Q^*;Y^\#)=I(Q^*;L)$, substitute the two expressions for the common expectation into
+\[
+ I(Q^*;L)-\E_{Q^*}D(P_{L\mid Q^*}\|\gamma_{Q^*,wI_d}).
+\]
+This gives
 \begin{equation}
 \begin{aligned}
 &I(Q^*;L)-\E_{Q^*}D(P_{L\mid Q^*}\|\gamma_{Q^*,wI_d})\\
@@ -607,7 +647,7 @@ The last two terms are nonnegative, which proves \eqref{eq:degraded-receiver}.
 If $\E\|J-Q^*\|^2=0$ then $J=Q^*$ almost surely.  No value is assigned to the quotient defining $t$, and the last term of \eqref{eq:first-receiver} is then absent: with $J=Q^*$ the pair $(Y,Q^*)$ is a processing of $(Q^*,Z)$, so $I(Q^*;Y)\le I(J;Q^*,Z)$ directly.  In the same case $I(J;Z\mid Q^*)=0$ and $I(J;G_N^d\mid Q^*,Z)=0$, because $Q^*$ was generated independently of the fresh noise given $Y$; the chain bounds below therefore need no convention for $0/0$.
 \end{remark}
 
-\subsection{The intermediate chain and a constraint on $\ell$}\label{sec:proof-chain}
+\subsection{The intermediate chain and a constraint on \texorpdfstring{$\ell$}{l}}\label{sec:proof-chain}
 \subsubsection{The intermediate chain}
 
 \begin{lemma}[Intermediate chain]\label{lem:chain}
@@ -692,7 +732,7 @@ Dividing by $2N\E\|J-Q^*\|^2>0$ proves the second bound, and hence the display.
 Each bound is a conditional Cram\'er--Rao inequality: a residual information controls the squared conditional mean of the replica discrepancy: $I(J;Z\mid Q^*)$ controls the residual $Z$, $I(J;G_N^d\mid Q^*,Z)$ the fresh noise, and the two coefficients $1/2-t$ and $t$ add up to $1/2$.  For $\E\|J-Q^*\|^2=0$ both displays hold trivially, since then $I(J;Z\mid Q^*)=I(J;G_N^d\mid Q^*,Z)=0$ by the remark after Lemma~\ref{lem:degraded-receiver}.  No independence within the block, Gaussianity of the source, or density of $\nu$ is used.
 \end{remark}
 
-\subsubsection{A constraint on $\ell$ for the information inequality}
+\subsubsection{A constraint on \texorpdfstring{$\ell$}{l} for the information inequality}
 
 Recall the weights $\theta=\dfrac{AQ}{(A+N)(Q+N)}$ and $\delta=1-\theta$ from Subsection~\ref{sec:main}.
 \begin{lemma}[A constraint on $\ell$ for the information inequality]\label{lem:width}
@@ -774,6 +814,75 @@ So some positive width satisfies $f(\ell)\le0$ exactly when $w-4N\delta-8\sqrt{A
 %The accompanying restriction $Q\ge A$ plays no role in this scalar feasibility, but is needed in the rotation to make $K=\ell_*/A\ge1$.  Feasibility of a width alone does not suffice: the examples $(A,N,Q,\ell)=(100,1,1,10)$ and $(1,1/100,1/100,1/10)$ both satisfy $f(\ell)\le0$ while violating $Q\ge A$.
 
 \end{remark}
+
+
+A joint estimate for the replica and the intermediate output. The preceding calculation optimizes the width when the information bracket in (R4) is required to be nonnegative on its own. We now allow a contribution from the divergence bracket. For $W\in\{Y,T,L\}$, write
+\[
+ D_W=\E_{Q^*}D(P_{W\mid Q^*}\|\gamma_{Q^*,v_WI_d}),\qquad
+ v_Y=A,\quad v_T=A+N,\quad v_L=w.
+\]
+These averages are finite for every $\ell>0$ by (R1)--(R3) below.
+
+\begin{lemma}[A refinement of the information inequality]\label{lem:width-primed}
+Let $\ell>0$ and $0\le s\le\delta$. If $\E\|J-Q^*\|^2>0$, then
+\[
+ sD_T+I(Q^*;T)-\theta I(Q^*;Y_{1c}^d)
+ -\delta\bigl[I(Q^*;L)-D_L\bigr]
+ \ge \frac12\E\|J-Q^*\|^2\,\mathfrak B_s(t),
+ \tag{26$'$}\label{eq:refined-width-conclusion}
+\]
+where
+\[
+ \mathfrak B_s(t)=
+ \frac{(1-s)t^2}{N}
+ +\frac{(\delta-s)(1/2-t)^2}{\ell}
+ -\frac{2\theta t}{\ell}
+ +\frac{s}{4(A+N)}-\frac{\delta}{w}.
+ \tag{27$'$}\label{eq:refined-regression-quadratic}
+\]
+If $\E\|J-Q^*\|^2=0$, the left side of \eqref{eq:refined-width-conclusion} is nonnegative.
+\end{lemma}
+
+\begin{proof}
+The first step of the proof of Lemma \ref{lem:width} uses \eqref{eq:first-receiver}, \eqref{eq:degraded-receiver} and \eqref{eq:intermediate-chain}. For $\E\|J-Q^*\|^2>0$ it bounds the left side of \eqref{eq:refined-width-conclusion} from below by
+\[
+ sD_T+\delta I(J;Z\mid Q^*)+I(J;G_N^d\mid Q^*,Z)
+ -\left(\frac{\theta t}{\ell}+\frac{\delta}{2w}\right)\E\|J-Q^*\|^2.
+\]
+Since $T=Q^*+Z+G_N^d$ and $J$ is drawn from $T$ alone, the chain rule gives
+\[
+ I(J;Z\mid Q^*)+I(J;G_N^d\mid Q^*,Z)
+ =I(J;(Z,G_N^d)\mid Q^*)=I(J;T\mid Q^*).
+\]
+We claim that
+\[
+ D_T+I(J;T\mid Q^*)\ge \frac{\E\|J-Q^*\|^2}{8(A+N)}.
+ \tag{24$'$}\label{eq:replica-joint}
+\]
+Indeed, the chain rule for relative entropy, followed by the Gaussian mean bound of Lemma \ref{lem:var-bound}, gives
+\[
+ D_T+I(J;T\mid Q^*)
+ =\E_{Q^*,J}D(P_{T\mid Q^*,J}\|\gamma_{Q^*,(A+N)I_d})
+ \ge \frac{\E\|\E[T-Q^*\mid Q^*,J]\|^2}{2(A+N)}.
+\]
+By \eqref{eq:orthogonality} and Cauchy--Schwarz,
+\[
+ \frac14\bigl(\E\|J-Q^*\|^2\bigr)^2
+ =\bigl(\E\langle \E[T-Q^*\mid Q^*,J],J-Q^*\rangle\bigr)^2
+ \le \E\|\E[T-Q^*\mid Q^*,J]\|^2\,\E\|J-Q^*\|^2.
+\]
+Division by $\E\|J-Q^*\|^2>0$ proves \eqref{eq:replica-joint}. Consequently,
+\[
+\begin{aligned}
+&sD_T+\delta I(J;Z\mid Q^*)+I(J;G_N^d\mid Q^*,Z)\\
+&\quad\ge \frac{s\E\|J-Q^*\|^2}{8(A+N)}
+ +(\delta-s)I(J;Z\mid Q^*)+(1-s)I(J;G_N^d\mid Q^*,Z).
+\end{aligned}
+\]
+Both remaining coefficients are nonnegative. Applying \eqref{eq:regressions} to the last two terms yields \eqref{eq:refined-width-conclusion}. For $\E\|J-Q^*\|^2=0$ the last part of the proof of Lemma \ref{lem:width} applies directly, since $sD_T\ge0$.
+\end{proof}
+
+At $s=0$ we recover \eqref{eq:regression-quadratic}. For $s>0$ the new term $s/(4(A+N))$ in \eqref{eq:refined-regression-quadratic} offsets part of the term $\delta/w$. Lemma \ref{lem:component-rotation-primed} below gives a sufficient condition on $s$.
 
 \subsection{The component rotation}\label{sec:proof-rotation}
 \subsubsection{The two-branch estimate}
@@ -1011,6 +1120,65 @@ residuals are positive.
 % \end{remark}
 
 
+
+\begin{lemma}[Component rotation for an arbitrary width]\label{lem:component-rotation-primed}
+For every $\ell\ge A$ and $\nu$-almost every $q$,
+\[
+ D(P_{T\mid Q^*=q}\|\gamma_{q,(A+N)I_d})
+ \le \frac{A}{A+N}
+ \left(1+\frac{5N}{2\ell+3A}\right)^{-2/5}
+ D(P_{Y_{1c}^d\mid Q^*=q}\|\gamma_{q,AI_d}).
+ \tag{32$'$}\label{eq:component-rotation-primed}
+\]
+In particular, if $s\ge0$ and
+\[
+ \left(1+\frac{5N}{2\ell+3A}\right)^{2/5}
+ \ge (1+s)\left(1+\frac NQ\right),
+ \tag{H}\label{eq:rotation-gate-H}
+\]
+then $\theta D_Y-D_T\ge sD_T$.
+\end{lemma}
+
+\begin{proof}
+\proofstep{A second application of the midpoint bound.}
+Under the hypotheses of Lemma \ref{lem:two-branch}, the first branch of \eqref{eq:two-branch} gives
+\[
+ -D_{\rm heat}'(0^+)\ge \left(1+\frac1{K+2}\right)D_{\rm heat}(0).
+\]
+The right derivative exists in the extended sense by convexity. Apply this bound to $X_+=(X+G)/\sqrt2$, which is directionally $(K+1)/2$-subgaussian. Heat time $h$ for $X_+$ corresponds to time $(1+h)/2$ for $X$. Thus \eqref{eq:debruijn-heat} gives
+\[
+ \frac{\mathcal F_{\rm heat}(1/2)}2=-D_{\rm heat}'(1/2)
+ \ge \left(1+\frac2{K+5}\right)D_{\rm heat}(1/2).
+\]
+Combine this estimate with \eqref{eq:rotation-identity} and \eqref{eq:F-half-bound} to obtain
+\[
+ D_{\rm heat}(0)\ge 2D_{\rm heat}(1/2)+\frac{\mathcal F_{\rm heat}(1/2)}{K+1}
+ \ge 2\left(1+\frac{1+2/(K+5)}{K+1}\right)D_{\rm heat}(1/2).
+\]
+Taking the slope of the chord from $0$ to $1/2$ now yields
+\[
+\begin{aligned}
+-D_{\rm heat}'(0^+)
+&\ge 2\bigl(D_{\rm heat}(0)-D_{\rm heat}(1/2)\bigr)\\
+&\ge \left(1+\frac{1+2/(K+5)}{K+2+2/(K+5)}\right)D_{\rm heat}(0)\\
+&=\left(1+\frac1{K+12/(K+7)}\right)D_{\rm heat}(0)
+ \ge \left(1+\frac1{K+3/2}\right)D_{\rm heat}(0),
+\end{aligned}
+\]
+where the last inequality uses $K\ge1$.
+
+\proofstep{Integration along the heat flow.}
+Fix $\ell\ge A$. Conditional on $Q^*=q$, let $G_v^d$ be an independent Gaussian vector with covariance $vI_d$ and write
+\[
+ D_q(v)=D\!\left(P_{(Y_{1c}^d-q+G_v^d)/\sqrt{A+v}\mid Q^*=q}\,\middle\|\,\gamma_{I_d}\right),\qquad v\ge0.
+\]
+By \eqref{eq:subgaussian} the standardized vector is centered with subgaussian parameter $(\ell+v)/(A+v)\ge1$. Increasing $v$ to $v+h$ corresponds to heat time $h/(A+v+h)$ for that vector. Applying the preceding derivative bound at every $v>0$ gives
+\[
+ D_q'(v)\le-\left(\frac1{A+v}+\frac2{2\ell+3A+5v}\right)D_q(v).
+\]
+It follows that $(A+v)(2\ell+3A+5v)^{2/5}D_q(v)$ is nonincreasing. By (R1)--(R2), $D_q(0)$ is finite for $\nu$-almost every $q$. Continuity at zero follows by lower semicontinuity and data processing along the heat flow. Comparing $v=N$ and $v=0$ proves \eqref{eq:component-rotation-primed}. Finally, average over $q$ and use $\theta=A/((A+N)(1+N/Q))$ to obtain the last assertion.
+\end{proof}
+
 \subsection{Reassembly and conclusion}\label{sec:proof-reassembly}
 
 \begin{proposition}[Statewise sign and block bound]\label{prop:reassembly}
@@ -1124,6 +1292,120 @@ Lemma~\ref{lem:deficit} now expresses the full block deficit as the negative of 
 \end{proof}
 
 
+
+\begin{proposition}[Joint bound for the two brackets in (R4)]\label{prop:reassembly-primed}
+The conclusions of Proposition \ref{prop:reassembly} hold under \eqref{eq:primed-contact} in place of \eqref{eq:new-contact}. More generally, they hold whenever some $\ell\ge A$ and $0\le s\le\delta$ satisfy \eqref{eq:rotation-gate-H} and $\mathfrak B_s(t)\ge0$ for all $t\in\R$.
+\end{proposition}
+
+\begin{proof}
+\proofstep{Combining the brackets.}
+Multiply (R4) by $\theta=1/\beta$. Its right side becomes
+\[
+ \bigl[\theta D_Y-(1+s)D_T\bigr]
+ +\Bigl[sD_T+I(Q^*;T)-\theta I(Q^*;Y)-\delta\{I(Q^*;L)-D_L\}\Bigr].
+ \tag{R5}\label{eq:joint-brackets}
+\]
+Lemma \ref{lem:component-rotation-primed} makes the first bracket nonnegative under \eqref{eq:rotation-gate-H}. Lemma \ref{lem:width-primed} makes the second nonnegative if $\mathfrak B_s(t)\ge0$ for every real $t$, including the separate case $\E\|J-Q^*\|^2=0$. Hence \eqref{eq:local-goal} holds. The integration over $U$ and the equality case are exactly those in Proposition \ref{prop:reassembly}.
+
+\proofstep{The scalar test.}
+The leading coefficient in \eqref{eq:refined-regression-quadratic} is positive since $s\le\delta<1$. Expanding the negative of its discriminant and using $\theta+\delta=1$ gives
+\[
+ -\operatorname{disc}_t\mathfrak B_s
+ =\frac{1-s}{N\ell}\left(\delta-s-\frac{4N\theta}{\ell}\right)
+ +\left(\frac{1-s}{N}+\frac{\delta-s}{\ell}\right)
+ \left(\frac{s}{A+N}-\frac{4\delta}{w}\right).
+ \tag{R6}\label{eq:r6}
+\]
+It suffices to make \eqref{eq:r6} nonnegative while satisfying \eqref{eq:rotation-gate-H}. We give one choice for each of the two bounds in \eqref{eq:primed-contact}.
+
+\proofstep{Case 1: $Q\ge28A+5N$.}
+Choose
+\[
+ \ell=\frac{11A+N}{2},\qquad s=\frac{3N}{Q+N}.
+\]
+Here $\ell>4A$ and $s\le\delta$ since $\delta=Nw/((A+N)(Q+N))$ and $Q\ge2(A+N)$. For $u\ge0$,
+\[
+ (1+u)^{2/5}\ge\frac{10+7u}{10+3u}.
+\]
+Indeed, after raising both nonnegative sides to the fifth power, their difference is
+\[
+ u^3(243u^4+4536u^3+18536u^2+28000u+14000)\ge0.
+\]
+Consequently,
+\[
+ \left(1+\frac{5N}{14A+N}\right)^{2/5}
+ \ge 1+\frac{4N}{28A+5N}
+ \ge 1+\frac{4N}{Q}
+ =(1+s)\left(1+\frac NQ\right).
+\]
+Substitute $s=3N/(Q+N)$ into \eqref{eq:r6} and multiply by $\ell(A+N)(Q+N)^2$. The result is
+\[
+ (Q-2N)\left[Q\left(1-\frac{4A}{\ell}\right)-2(A+N)-\ell\right]
+ -\frac{N^2[Q-2(A+N)]}{A+N}.
+\]
+Divide by $Q-2N>0$. Since $Q-2(A+N)<Q-2N$ and $\ell>4A$, the quotient is at least
+\[
+\begin{aligned}
+&(28A+5N)\left(1-\frac{4A}{\ell}\right)-2(A+N)-\ell-\frac{N^2}{A+N}\\
+&\qquad=\frac{3A^3+19A^2N-AN^2+3N^3}{2(A+N)(11A+N)}.
+\end{aligned}
+\]
+This is positive: if $N\le A$, write the numerator as
+\[
+ A(A-N)(A+N)+2A^3+19A^2N+3N^3>0;
+\]
+if $A\le N$, write it as
+\[
+ N^2(N-A)+3A^3+19A^2N+2N^3>0.
+\]
+
+\proofstep{Case 2: $Q\ge54A+3N$.}
+For $Q>3(A+N)$ take
+\[
+ \ell=\frac{4AQ}{Q-3(A+N)},\qquad s=\frac{4N}{Q+N}.
+\]
+Then $\ell>4A$, $0<s<\delta$ and
+\[
+ \frac{s}{A+N}=\frac{4\delta}{w},\qquad
+ \delta-s=\frac{4N\theta}{\ell}.
+\]
+Both terms in \eqref{eq:r6} vanish. In particular, the contribution in \eqref{eq:replica-joint} cancels the entire term $\delta/w$ in \eqref{eq:refined-regression-quadratic}. It follows that the block bound holds whenever
+\[
+ Q>3(A+N),\qquad
+ \left(1+\frac{5N}{3A+\dfrac{8AQ}{Q-3(A+N)}}\right)^{2/5}
+ \ge 1+\frac{5N}{Q}.
+ \tag{R7}\label{eq:r7}
+\]
+This is precisely \eqref{eq:rotation-gate-H} for the chosen $\ell$ and $s$.
+
+It remains to verify \eqref{eq:r7} when $Q\ge54A+3N$. We have $0<5N/Q<5/3$, $Q-3(A+N)\ge51A$ and $54A/Q\le1-3N/Q$, hence
+\[
+ \frac{2\ell+3A}{Q}
+ =\frac{8A}{Q-3(A+N)}+\frac{3A}{Q}
+ \le \frac8{51}+\frac1{18}\left(1-\frac{3N}{Q}\right).
+\]
+For every $0<u\le5/3$, the elementary polynomial certificate
+\[
+ (1+u)^{5/2}\le1+\frac52u+\frac{93}{40}u^2
+\]
+holds, and consequently
+\[
+ \left(\frac8{51}+\frac1{18}\left(1-\frac{3u}{5}\right)\right)
+ \bigl((1+u)^{5/2}-1\bigr)\le u.
+\]
+Apply this with $u=5N/Q$. Since the factor in parentheses is positive and
+\[
+ \frac{2\ell+3A}{Q}\,\frac{5N}{2\ell+3A}=\frac{5N}{Q},
+\]
+the bound on $(2\ell+3A)/Q$ gives
+\[
+ \left(1+\frac{5N}{Q}\right)^{5/2}
+ \le 1+\frac{5N}{2\ell+3A}.
+\]
+Raising both positive sides to the power $2/5$ proves \eqref{eq:r7}.
+\end{proof}
+
+
 \section{Implications to the Capacity Region}\label{sec:implications}
 
 \subsection{The Sato and Costa endpoint weights}\label{sec:comparison}
@@ -1204,6 +1486,20 @@ Every curve point in $\RGS$ is attained by standard Gaussian superposition. Time
 
 The normalized Gaussian hypograph is an alternative presentation, not a definitional equality: it uses all nonnegative rate pairs for which some $P_V\in[0,P_1]$ satisfies $R_1\le R_1(P_V)$ and $R_2\le R_2(P_V)$. The same contact comparisons recover it from the public closed convex/downward region. The corresponding physical hypograph equality is proved identically and is exactly \eqref{eq:main-capacity} with $\RGS$ written in those coordinates.
 
+
+\begin{proof}[Proof of Theorems \ref{thm:main-primed} and \ref{thm:weighted-primed}]
+Suppose \eqref{eq:primed-contact} holds at $P_{V,0}$. By the remark following Lemma \ref{lem:q53}, it holds at every $P_V\in[0,P_{V,0}]$. Apply Proposition \ref{prop:reassembly-primed} with $U$ constant in \eqref{eq:weighted-fano}. The same limiting argument gives
+\[
+ R_1+\beta(P_V)R_2\le R_1(P_V)+\beta(P_V)R_2(P_V)
+ \quad\text{for all }0\le P_V\le P_{V,0}.
+\]
+The weights range from $\beta(P_{V,0})$ to $\beta(0)$. The Costa endpoint and $R_2\le C(P_2)$ give the remaining larger weights, proving Theorem \ref{thm:weighted-primed}. At $P_{V,0}=P_1$, multiplying \eqref{eq:primed-contact} by $a^2$ gives exactly \eqref{eq:primed-simple-line}. The Sato endpoint and $R_1\le C(P_1)$ supply the smaller weights. The support argument above then gives $\CC(a,P_1,P_2)=\RGS$, proving Theorem \ref{thm:main-primed}.
+\end{proof}
+
+\begin{remark}[A further sufficient condition]
+For fixed $Q,N$, decreasing $A$ preserves $Q>3(A+N)$ and decreases $3A+8AQ/[Q-3(A+N)]$. Consequently \eqref{eq:r7} also propagates to every smaller private power. One may use it directly at $P_{V,0}$ in Theorem \ref{thm:weighted-primed} or at $P_1$ in Theorem \ref{thm:main-primed}.
+\end{remark}
+
 \subsection{A convenient sufficient power line}\label{sec:simple-line}
 A convenient simple sufficient condition for \eqref{eq:new-contact} at $P_V=P_1$ is
 \begin{equation}
@@ -1217,8 +1513,26 @@ Indeed, in the variables $A=1+P_1$, $N=a^{-2}-1$, $Q=P_2/a^2$, this is $Q\ge 62A
 \]
 Since a positive width satisfying $f(\ell)\le0$ is equivalent to the margin in \eqref{eq:new-contact} (as shown in the remark on the constraint on $\ell$), the line \eqref{eq:simple-line} implies \eqref{eq:new-contact} at $P_V=P_1$.
 
+
+\begin{remark}[Comparison at the Sato endpoint]
+For $a^2=1/2$ and $P_1=1$, we have $A=2$, $N=1$ and $Q=2P_2$. The three sufficient conditions give the following thresholds.
+\begin{center}
+\begin{tabular}{lc}
+Condition & Required $P_2$\\ \hline
+Original linear bound \eqref{eq:simple-line} & $65$\\
+Original nonlinear bound \eqref{eq:new-contact} & $62.3436928\ldots$\\
+Bound \eqref{eq:primed-simple-line} & $30.5$
+\end{tabular}
+\end{center}
+For the middle entry, the margin in \eqref{eq:new-contact} is
+\[
+ 2P_2-1+\frac{16P_2}{3(2P_2+1)}-16\sqrt{P_2}.
+\]
+By Lemma \ref{lem:q53} it suffices to look at $P_2>53$, where this margin is strictly increasing. In particular, $P_2=31$ satisfies \eqref{eq:primed-simple-line} and violates \eqref{eq:new-contact}.
+\end{remark}
+
 \section{Conclusion}
-We have determined the capacity region of the scalar Gaussian $Z$-interference channel with weak interference for the explicit nonempty set of parameters satisfying \eqref{eq:new-contact}, together with the weighted sum-rate $\max\{R_1+\lambda R_2\}$ for every $\lambda\ge0$. The converse is block-uniform: it holds for arbitrary finite-power standard-Borel trials at every blocklength, with no Gaussian-codebook assumption and no coordinate independence, and the matching Gaussian superposition region is achieved by standard coding. The distinctive step is the construction of $Q^*$ as the rate--distortion minimizer at every auxiliary state; the other devices are data processing, chain rules, conditionally independent copies and the heat-flow rotation. The condition \eqref{eq:new-contact} is sufficient but not expected to be necessary, and the weak-interference region remains open in general. The strong-interference regime $a\ge1$ is classical, and the $\lambda=1$ specialization recovers the known scalar $Z$-channel sum-rate.
+We have determined the capacity region of the scalar Gaussian $Z$-interference channel with weak interference for the explicit nonempty sets of parameters satisfying \eqref{eq:new-contact} or \eqref{eq:primed-contact}, together with the weighted sum-rate $\max\{R_1+\lambda R_2\}$ for every $\lambda\ge0$. The converse is block-uniform: it holds for arbitrary finite-power standard-Borel trials at every blocklength, with no Gaussian-codebook assumption and no coordinate independence, and the matching Gaussian superposition region is achieved by standard coding. The distinctive step is the construction of $Q^*$ as the rate--distortion minimizer at every auxiliary state; the other devices are data processing, chain rules, conditionally independent copies and the heat-flow rotation. The conditions \eqref{eq:new-contact} and \eqref{eq:primed-contact} are sufficient but not expected to be necessary, and the weak-interference region remains open in general. The strong-interference regime $a\ge1$ is classical, and the $\lambda=1$ specialization recovers the known scalar $Z$-channel sum-rate.
 
 
 \section*{Acknowledgement of AI Use}
@@ -1514,6 +1828,16 @@ GaussianZ/Hypercontractivity/ITALogSobolev.lean\\
 GaussianZ/Hypercontractivity/ITAHeatFlowJustification.lean\\
 GaussianZ/Hypercontractivity/ITARotationTransport.lean
 \end{quote}
+
+The primed enlargement is formalized in the arbitrary-width/refined series. Its main entry points are
+\begin{quote}\ttfamily\footnotesize
+GaussianZ.PrimedIntegration.gaussianOptimality\_actual\\[2pt]
+GaussianZ.PrimedIntegration.\hspace*{1em}operational\_full\_region\_of\_sato\_primed\_actual\\[2pt]
+GaussianZ.PrimedIntegration.\hspace*{1em}operational\_full\_region\_of\_primedPowerLine\_actual\\[2pt]
+GaussianZ.RawV11Bridge.\hspace*{1em}rawPricedContactDual\_of\_satoPrimed\_actual
+\end{quote}
+In particular, the formal package covers the primed full-region statement and its physical power line, not only the scalar tests. The historical 332-module core audit is retained in the verification record; the current package adds the heat-flow and primed-integration modules, all checked against the same standard foundational axioms.
+
 The full rebuild and audit record can be found in
 \begin{quote}\ttfamily
 research/gaussian-z-physical-verification/checks/enlarged-capacity/\\

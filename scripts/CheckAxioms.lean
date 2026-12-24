@@ -5,6 +5,8 @@ import GaussianZ.EnlargedPropagation
 import GaussianZ.RotationArithmetic
 import GaussianZ.Hypercontractivity.ITALogSobolev
 import GaussianZ.Hypercontractivity.ITARotationTransport
+import GaussianZ.RefinedCompleteIntegration
+import GaussianZ.RefinedStrictPhysicalWitness
 
 -- Headline formalization checks for the Heat Flow manuscript.
 #print axioms GaussianZ.EnlargedIntegration.operational_full_region_of_allPhysicalContactsEnlarged
@@ -16,3 +18,16 @@ import GaussianZ.Hypercontractivity.ITARotationTransport
 #print axioms GaussianZ.ITARotationTransport.contact_margin_gates
 #print axioms GaussianZ.ITARotationTransport.contact_margin_strict_gates
 #print axioms GaussianZ.ITALogSobolev.heatProfile_le_two_branch
+
+-- Primed enlargement: arbitrary-width replica, scalar gates, and operational conclusion.
+#print axioms GaussianZ.EnlargedCapacity.PowerCondition.complete_implies_primed_strict
+#print axioms GaussianZ.PosteriorReplica.refined_receiver_comparison_actual_of_original_gaussian_noise
+#print axioms GaussianZ.ITALogSobolev.EnlargedRotation.component_rotation_arbitrary_width
+#print axioms GaussianZ.PrimedIntegration.gaussianOptimality_actual
+#print axioms GaussianZ.PrimedIntegration.operational_full_region_of_sato_primed_actual
+#print axioms GaussianZ.PrimedIntegration.operational_full_region_of_primedPowerLine_actual
+#print axioms GaussianZ.PrimedIntegration.operational_weightedSupport_of_primedContact_actual
+#print axioms GaussianZ.RawV11Bridge.rawPricedContactDual_of_satoPrimed_actual
+#print axioms GaussianZ.PrimedIntegration.operational_full_region_strict_enlargement_witness_actual
+#print axioms GaussianZ.PrimedIntegration.exists_physical_primed_not_old
+#print axioms GaussianZ.PrimedIntegration.manuscriptWitness_primed_not_old
